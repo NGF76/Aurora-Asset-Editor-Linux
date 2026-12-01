@@ -6,9 +6,55 @@
 
 ## Status
 
-**Published and available.**
+**Published and available — v1.2.0.**
 
-The project is now released. Feedback and contributions are still welcome.
+The project is released with native `.deb` and `.AppImage` packages. Feedback and contributions are still welcome.
+
+---
+
+## Screenshots
+
+### Boxart / Cover
+
+Load, preview, crop and replace the boxart of a title.
+
+![Boxart/Cover editor](Image.md/Screenshot_2026-12-01_21-01-59.png)
+
+### Background
+
+Preview and edit the background image.
+
+![Background editor](Image.md/Screenshot_2026-12-01_21-02-23.png)
+
+### Screenshots
+
+Browse the screenshots of a title and replace them one by one.
+
+![Screenshots editor](Image.md/Screenshot_2026-12-01_21-03-13.png)
+
+### Online Assets
+
+Search the Xbox Live catalog by Title ID and apply the icon, banner, background and screenshots in one click. Covers can also be pulled from XboxUnity or the Internet Archive.
+
+![Online Assets tab](Image.md/Screenshot_2026-12-01_21-03-34.png)
+
+### FTP Assets
+
+Connect to your console, download `Content.db`, then get, save or remove assets per title — or bulk-download covers for the whole library.
+
+![FTP Assets tab](Image.md/Screenshot_2026-12-01_21-04-07.png)
+
+---
+
+## Features
+
+- View and edit the four Aurora asset types: **Boxart/Cover**, **Background**, **Icon/Banner** and **Screenshots**.
+- Read and write Aurora `.asset` files (RXEA container, big-endian) and read FSD `.assets` files.
+- **Online Assets** tab: search the Xbox Live catalog by Title ID for icons, banners, backgrounds and screenshots; fetch covers from XboxUnity or the Internet Archive.
+- **FTP Assets** tab: test the console connection, download `Content.db`, filter titles, and get/save/remove assets per title with progress and status reporting.
+- **File → Save All Assets to FTP** uploads the currently selected game's four asset files in one step.
+- Bulk cover download for a filtered set of titles, with locale selection and optional replacement of existing assets.
+- Cross-platform Avalonia UI with a light theme that works on X11 and Wayland.
 
 ---
 
@@ -27,10 +73,11 @@ The original tool was built using WPF (Windows Presentation Foundation) and was 
   Original repository: https://github.com/XboxUnity/AuroraAssetEditor
 
 - **Linux Port Author**: NGF76  
-  - Replaced WPF with Avalonia UI (11.0.10)  
+  - Replaced WPF with Avalonia UI (12.1.1)  
   - Converted all .xaml files to .axaml  
   - Updated C# code-behind to use Avalonia namespaces and APIs  
   - Adapted file dialogs, drag-and-drop, and clipboard for cross-platform compatibility  
+  - Implemented the native Linux texture codec path, the Online Assets catalog and the FTP Assets tab  
   - Tested and optimized for Linux (Ubuntu / Debian-based)
 
 - **UI Framework**: Avalonia UI – MIT License
@@ -39,62 +86,68 @@ The original tool was built using WPF (Windows Presentation Foundation) and was 
 
 ## Tech Stack
 
-- .NET 10
-- C# 12
-- Avalonia UI 11.0.10
+- .NET 10 / C# 12
+- Avalonia UI 12.1.1 (with Avalonia.Controls.DataGrid 12.1.1)
 - SixLabors.ImageSharp (replaced System.Drawing)
 - FluentFTP
+- System.Data.SQLite + SQLitePCLRaw (native `e_sqlite3`)
 - MessageBox.Avalonia
+- PupNet Deploy (AppImage) and make-deb (Debian package)
 
 ---
 
 ## Installation & Build
 
-**Prerequisites**  
-- .NET 8 SDK or higher  
+**Prerequisites**
+- .NET 10 SDK
 - Git
 
 **Clone & Build**
 
-Method : Default 
-
+```bash
 git clone https://github.com/NGF76/Aurora-Asset-Editor-Linux.git
-cd AuroraAssetEditorLinux
+cd Aurora-Asset-Editor-Linux
 dotnet restore
 dotnet build
 dotnet run
+```
 
-Method 2: Direct cloning of the master branch
+`dotnet run` needs an X11 or Wayland session.
 
-git clone -b master https://github.com/NGF76/Aurora-Asset-Editor-Linux.git
+### Prebuilt packages
+
+- **AppImage**: `Deploy/OUT/AuroraAssetEditorLinux.x86_64.AppImage` (make it executable and run).
+- **Debian package**: `aurora-asset-editor_<version>_amd64.deb`.
+
+### Packaging
+
+```bash
+# Linux x64 self-contained publish
+dotnet publish -c Release -r linux-x64 --self-contained true -o publish
+
+# Debian package (requires the make-deb global tool)
+make-deb app.debspec
+
+# AppImage (requires PupNet Deploy)
+pupnet AuroraAssetEditorLinux.pupnet.conf -k appimage -y
+```
 
 ---
 
 ## Supported Platforms
 
-- Windows (x86/32-bit native converter) – Compatible
-- Linux (x64) – UI and managed features work; uncompressed Aurora `.asset` images use the native C# codec
-- macOS (x64) – Untested (should work)
+- Linux (x64) – Primary platform; UI, asset editing, Online Assets and FTP are supported.
+- Windows (x86) – Builds and is expected to work; not the primary target.
+- macOS (x64) – Untested.
 
 ### Aurora asset conversion on Linux
 
-`AuroraAsset.dll` and `msvcr100.dll` are 32-bit Windows PE libraries. They cannot
-be loaded by a native Linux .NET process. The managed C# codec handles the
-uncompressed ARGB variant, but existing compressed Xenos textures still require
-the original converter.
+The built-in C# codec handles uncompressed 32-bit ARGB Xenos textures only:
 
-For full Aurora asset conversion, publish the Windows build and run that build
-with Wine (including Wine's 32-bit support):
+- Loading a compressed texture and saving with **Settings → Use Compression** enabled is not supported; the asset entry is left unchanged.
+- DDS entries in FSD `.assets` files are not decoded.
 
-```bash
-dotnet publish -c Release -r win-x86 --self-contained true
-wine bin/Release/net10.0/win-x86/publish/AuroraAssetEditorLinux.exe
-```
-
-The Windows build copies `AuroraAsset.dll` and `msvcr100.dll` beside the
-executable automatically. A native Linux implementation would require a
-separate converter for Aurora's Xbox texture format; these Windows DLLs are not
-replaceable with one another or with a standard PNG/DDS decoder.
+Keep **Use Compression** off unless compressed Xenos tiling is implemented.
 
 ---
 
@@ -103,9 +156,12 @@ replaceable with one another or with a standard PNG/DDS decoder.
 - [Done] Complete conversion of all WPF controls to Avalonia
 - [Done] Fix remaining build errors
 - [Done] Improve performance for large asset files
-- [ ] Add more locale/language support
 - [Done] Package as .deb / .AppImage for easy Linux installation
 - [Done] Write user documentation
+- [Done] Online Assets: Xbox Live catalog, XboxUnity and Internet Archive covers
+- [Done] FTP Assets: console `Content.db` browsing and per-title asset transfer
+- [ ] Add more locale/language support
+- [ ] Implement compressed Xenos texture encoding
 
 ---
 
