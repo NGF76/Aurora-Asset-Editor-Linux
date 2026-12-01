@@ -213,7 +213,19 @@ namespace AuroraAssetEditorLinux.Classes
 
             public bool HasBoxArt => EntryTable.Entries[(int)AssetType.Boxart].Size > 0;
             public bool HasBackground => EntryTable.Entries[(int)AssetType.Background].Size > 0;
-            public bool HasScreenshots => EntryTable.ScreenshotCount > 0;
+            public bool HasScreenshots
+            {
+                get
+                {
+                    for (var i = (int)AssetType.ScreenshotStart; i < EntryTable.Entries.Length; i++)
+                    {
+                        if (EntryTable.Entries[i].Size > 0)
+                            return true;
+                    }
+
+                    return false;
+                }
+            }
             public bool HasIconBanner => EntryTable.Entries[(int)AssetType.Icon].Size > 0 || EntryTable.Entries[(int)AssetType.Banner].Size > 0;
 
             private bool SetImage(Image<Rgba32> img, int index, bool useCompression)

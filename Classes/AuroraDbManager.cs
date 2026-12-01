@@ -115,24 +115,24 @@ namespace AuroraAssetEditorLinux.Classes
 
             // ========== دوال FTP ==========
 
-            public void SaveAsBoxart(byte[] data)
+            public Task<bool> SaveAsBoxart(byte[] data)
             {
-                App.FtpOperations.SendAssetData($"GC{TitleId}.asset", Path, data);
+                return App.FtpOperations.SendAssetData($"GC{TitleId}.asset", Path, data);
             }
 
-            public void SaveAsBackground(byte[] data)
+            public Task<bool> SaveAsBackground(byte[] data)
             {
-                App.FtpOperations.SendAssetData($"BK{TitleId}.asset", Path, data);
+                return App.FtpOperations.SendAssetData($"BK{TitleId}.asset", Path, data);
             }
 
-            public void SaveAsIconBanner(byte[] data)
+            public Task<bool> SaveAsIconBanner(byte[] data)
             {
-                App.FtpOperations.SendAssetData($"GL{TitleId}.asset", Path, data);
+                return App.FtpOperations.SendAssetData($"GL{TitleId}.asset", Path, data);
             }
 
-            public void SaveAsScreenshots(byte[] data)
+            public Task<bool> SaveAsScreenshots(byte[] data)
             {
-                App.FtpOperations.SendAssetData($"SS{TitleId}.asset", Path, data);
+                return App.FtpOperations.SendAssetData($"SS{TitleId}.asset", Path, data);
             }
 
             public async Task<byte[]?> GetBoxart()

@@ -4,6 +4,8 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
+using System.Net.Sockets;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Threading.Tasks;
@@ -20,6 +22,46 @@ namespace AuroraAssetEditorLinux.Classes
     {
         private static readonly DataContractJsonSerializer Serializer = new DataContractJsonSerializer(typeof(UnityResponse[]));
 
+        private static readonly HttpClient Http = CreateHttpClient();
+
+        private static HttpClient CreateHttpClient()
+        {
+            var handler = new SocketsHttpHandler
+            {
+                // Prefer IPv4: on hosts without an IPv6 route the dual-stack
+                // name resolves to an unreachable AAAA address first and the
+                // whole request times out instead of falling back.
+                ConnectCallback = async (context, cancellationToken) =>
+                {
+                    var addresses = await Dns.GetHostAddressesAsync(context.DnsEndPoint.Host, cancellationToken)
+                        .ConfigureAwait(false);
+                    Exception? lastError = null;
+
+                    foreach (var address in addresses.OrderBy(a => a.AddressFamily == AddressFamily.InterNetwork ? 0 : 1))
+                    {
+                        var socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+                        try
+                        {
+                            await socket.ConnectAsync(new IPEndPoint(address, context.DnsEndPoint.Port), cancellationToken)
+                                .ConfigureAwait(false);
+                            return new NetworkStream(socket, true);
+                        }
+                        catch (Exception ex)
+                        {
+                            lastError = ex;
+                            socket.Dispose();
+                        }
+                    }
+
+                    throw new IOException($"Unable to connect to {context.DnsEndPoint}", lastError);
+                }
+            };
+
+            var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(60) };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("AuroraAssetEditorLinux/1.1");
+            return client;
+        }
+
         private static string GetUnityUrl(string searchTerm)
         {
             return $"http://xboxunity.net/api/Covers/{WebUtility.UrlEncode(searchTerm)}";
@@ -29,11 +71,11 @@ namespace AuroraAssetEditorLinux.Classes
         {
             try
             {
-                using var wc = new WebClient();
-                using var stream = wc.OpenRead(GetUnityUrl(searchTerm));
-                if (stream == null)
+                var data = Http.GetByteArrayAsync(GetUnityUrl(searchTerm)).GetAwaiter().GetResult();
+                if (data.Length == 0)
                     return Array.Empty<XboxUnityAsset>();
 
+                using var stream = new MemoryStream(data);
                 var responses = (UnityResponse[]?)Serializer.ReadObject(stream);
                 if (responses == null)
                     return Array.Empty<XboxUnityAsset>();
@@ -127,8 +169,7 @@ namespace AuroraAssetEditorLinux.Classes
 
                 try
                 {
-                    using var wc = new WebClient();
-                    var data = wc.DownloadData(url);
+                    var data = Http.GetByteArrayAsync(url).GetAwaiter().GetResult();
                     using var ms = new MemoryStream(data);
                     return Image.Load<Rgba32>(ms);
                 }

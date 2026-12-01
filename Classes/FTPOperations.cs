@@ -111,6 +111,15 @@ namespace AuroraAssetEditorLinux.Classes
             return Path.Combine(appDataPath, "AuroraAssetEditor");
         }
 
+        private static bool SameDirectory(string? left, string? right)
+        {
+            if (left == null || right == null)
+                return false;
+
+            return string.Equals(left.TrimEnd('/'), right.TrimEnd('/'),
+                StringComparison.OrdinalIgnoreCase);
+        }
+
         public async Task<bool> TestConnection(string ip, string user, string pass, string port)
         {
             _settings.IpAddress = ip;
@@ -143,6 +152,20 @@ namespace AuroraAssetEditorLinux.Classes
             try
             {
                 int port = int.TryParse(_settings.Port, out int p) ? p : 21;
+
+                if (_client != null)
+                {
+                    try
+                    {
+                        if (_client.IsConnected)
+                            await _client.Disconnect();
+                        _client.Dispose();
+                    }
+                    catch (Exception ex)
+                    {
+                        ErrorLogger.LogError(ex, "FtpOperations.MakeConnection(dispose previous)");
+                    }
+                }
 
                 _client = new AsyncFtpClient(_settings.IpAddress, _settings.Username, _settings.Password, port)
                 {
@@ -226,7 +249,7 @@ namespace AuroraAssetEditorLinux.Classes
                 SendStatusChanged("Changing working directory to {0}...", dir);
                 await _client.SetWorkingDirectory(dir);
                 var currentDir = await _client.GetWorkingDirectory();
-                return currentDir.Equals(dir, StringComparison.InvariantCultureIgnoreCase);
+                return SameDirectory(currentDir, dir);
             }
             catch (Exception ex)
             {
@@ -245,9 +268,18 @@ namespace AuroraAssetEditorLinux.Classes
             {
                 var dir = $"/Game/Data/GameData/{assetName}/";
                 SendStatusChanged("Changing working directory to {0}...", dir);
+
+                // A title that was added by hand may not have a folder on the
+                // console yet; create it so the first upload can succeed.
+                if (!await _client.DirectoryExists(dir))
+                {
+                    SendStatusChanged("Creating asset directory {0}...", dir);
+                    await _client.CreateDirectory(dir);
+                }
+
                 await _client.SetWorkingDirectory(dir);
                 var currentDir = await _client.GetWorkingDirectory();
-                return currentDir.Equals(dir, StringComparison.InvariantCultureIgnoreCase);
+                return SameDirectory(currentDir, dir);
             }
             catch (Exception ex)
             {
@@ -278,7 +310,17 @@ namespace AuroraAssetEditorLinux.Classes
                 var offset = 0;
                 while (offset < data.Length)
                 {
-                    offset += await stream.ReadAsync(data, offset, data.Length - offset);
+                    var read = await stream.ReadAsync(data, offset, data.Length - offset);
+                    if (read <= 0)
+                        break;
+                    offset += read;
+                }
+
+                if (offset != data.Length)
+                {
+                    SendStatusChanged("Error downloading {0}: transfer ended after {1} of {2} bytes.",
+                        file, offset, data.Length);
+                    return null;
                 }
 
                 return data;
@@ -344,7 +386,17 @@ namespace AuroraAssetEditorLinux.Classes
                 var offset = 0;
                 while (offset < data.Length)
                 {
-                    offset += await stream.ReadAsync(data, offset, data.Length - offset);
+                    var read = await stream.ReadAsync(data, offset, data.Length - offset);
+                    if (read <= 0)
+                        break;
+                    offset += read;
+                }
+
+                if (offset != data.Length)
+                {
+                    SendStatusChanged("Error downloading Content.db: transfer ended after {0} of {1} bytes.",
+                        offset, data.Length);
+                    return false;
                 }
 
                 await File.WriteAllBytesAsync(path, data);

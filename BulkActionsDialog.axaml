@@ -13,6 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -71,8 +72,23 @@
                   Margin="0, 0, 5, 0"
                   IsChecked="True" />
 
-        <!-- ============ الصف 3: الأزرار ============ -->
-        <StackPanel Grid.Row="3"
+        <!-- ============ الصف 3: مصدر الغلاف ============ -->
+        <TextBlock Grid.Row="3"
+                   Grid.Column="0"
+                   HorizontalAlignment="Right"
+                   Text="Use XboxUnity covers?"
+                   Margin="0, 0, 5, 0"
+                   VerticalAlignment="Center" />
+
+        <CheckBox x:Name="UnitySourceChk"
+                  Grid.Row="3"
+                  Grid.Column="1"
+                  MinWidth="10"
+                  HorizontalAlignment="Left"
+                  Margin="0, 0, 5, 0" />
+
+        <!-- ============ الصف 4: الأزرار ============ -->
+        <StackPanel Grid.Row="4"
                     Grid.Column="0"
                     Grid.ColumnSpan="2"
                     Orientation="Horizontal"

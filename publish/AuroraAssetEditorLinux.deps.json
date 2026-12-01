@@ -7,15 +7,16 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/linux-x64": {
-      "AuroraAssetEditorLinux/1.1.0": {
+      "AuroraAssetEditorLinux/1.2.0": {
         "dependencies": {
           "Avalonia": "12.1.1",
-          "Avalonia.Controls.DataGrid": "11.0.10",
+          "Avalonia.Controls.DataGrid": "12.1.1",
           "Avalonia.Desktop": "12.1.1",
           "Avalonia.Fonts.Inter": "12.1.1",
           "Avalonia.Themes.Fluent": "12.1.1",
           "FluentFTP": "54.2.0",
           "MessageBox.Avalonia": "3.1.5.1",
+          "SQLitePCLRaw.lib.e_sqlite3": "3.53.3",
           "SixLabors.ImageSharp": "3.1.12",
           "System.Data.SQLite": "2.0.4",
           "System.Drawing.Common": "8.0.0",
@@ -816,15 +817,14 @@
           }
         }
       },
-      "Avalonia.Controls.DataGrid/11.0.10": {
+      "Avalonia.Controls.DataGrid/12.1.1": {
         "dependencies": {
-          "Avalonia": "12.1.1",
-          "Avalonia.Remote.Protocol": "12.1.1"
+          "Avalonia": "12.1.1"
         },
         "runtime": {
-          "lib/net6.0/Avalonia.Controls.DataGrid.dll": {
-            "assemblyVersion": "11.0.10.0",
-            "fileVersion": "11.0.10.0"
+          "lib/net10.0/Avalonia.Controls.DataGrid.dll": {
+            "assemblyVersion": "12.1.1.0",
+            "fileVersion": "12.1.1.0"
           }
         }
       },
@@ -1075,6 +1075,16 @@
           }
         }
       },
+      "SQLitePCLRaw.lib.e_sqlite3/3.53.3": {
+        "native": {
+          "runtimes/linux-x64/native/libe_sqlite3.a": {
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/linux-x64/native/libe_sqlite3.so": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
       "System.Data.SQLite/2.0.4": {
         "runtime": {
           "lib/netstandard2.1/System.Data.SQLite.dll": {
@@ -1113,7 +1123,7 @@
     }
   },
   "libraries": {
-    "AuroraAssetEditorLinux/1.1.0": {
+    "AuroraAssetEditorLinux/1.2.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -1130,12 +1140,12 @@
       "path": "avalonia/12.1.1",
       "hashPath": "avalonia.12.1.1.nupkg.sha512"
     },
-    "Avalonia.Controls.DataGrid/11.0.10": {
+    "Avalonia.Controls.DataGrid/12.1.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-a8es+nGJvXK+rh76iFRkp7UHPvaN+WeMyH7S746r25FnrBYLkvtpEjGGKRWTFX+eO2cFcDh1qHJa63aaElivww==",
-      "path": "avalonia.controls.datagrid/11.0.10",
-      "hashPath": "avalonia.controls.datagrid.11.0.10.nupkg.sha512"
+      "sha512": "sha512-62SH+IgQXaK1bFL7iozXPd04Mg5nkpntlYCdXwBeCYs5rmr2OoetVyrayTNS5Kg/FhHOSkTYrGscru401YvKyw==",
+      "path": "avalonia.controls.datagrid/12.1.1",
+      "hashPath": "avalonia.controls.datagrid.12.1.1.nupkg.sha512"
     },
     "Avalonia.Desktop/12.1.1": {
       "type": "package",
@@ -1297,6 +1307,13 @@
       "sha512": "sha512-UAyVzbqNfZsZbKbzj68zXLyUyF/SbTKmzTfOO6qDu++dtIUMMTzPBe8oOuzU/DiewpfKoUUlOSsJmqWc6blxBw==",
       "path": "skiasharp.nativeassets.linux/3.119.4",
       "hashPath": "skiasharp.nativeassets.linux.3.119.4.nupkg.sha512"
+    },
+    "SQLitePCLRaw.lib.e_sqlite3/3.53.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZXiSbBkrlw2Of/dBqny/qtQol7dlThrUD8zH/jkQicCFm2yn2BbhKsQW0+YHAzhANWz4ZJCz7gvo88BwluVhkA==",
+      "path": "sqlitepclraw.lib.e_sqlite3/3.53.3",
+      "hashPath": "sqlitepclraw.lib.e_sqlite3.3.53.3.nupkg.sha512"
     },
     "System.Data.SQLite/2.0.4": {
       "type": "package",

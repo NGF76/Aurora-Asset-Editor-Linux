@@ -5,7 +5,7 @@
 - UI is code-behind (no MVVM framework). Entry flow: `Program.cs` -> `App.axaml(.cs)` -> `MainWindow.axaml(.cs)`.
 - `MainWindow.axaml` declares the shell and named menu/tab controls; tab contents and menu handlers are created in `MainWindow.axaml.cs` via `new XControl(this)`. The Boxart, Background, Icon/Banner, and Screenshots controls each own an `AuroraAsset.AssetFile`.
 - Asset code: `Classes/AuroraAsset.cs` (RXEA container read/write, big-endian), `Classes/FSDAsset.cs` (FSDA reader), `Classes/XenosTextureCodec.cs` (texture codec). `Classes/FTPOperations.cs` handles FTP and `Content.db`; online lookups are in `XboxUnity.cs`, `XboxAssetDownloader.cs`, and `InternetArchiveAssetDownloader.cs`.
-- FTP UI is disabled: `FtpAssetsTab` is a placeholder TextBlock and the `FtpUpload` menu item has no handler, although the FTP/DB backend code remains.
+- FTP UI is enabled: `Controls/FtpAssetsControl` (settings, `Content.db` download, per-title get/save/remove, bulk cover download) is hosted by `FtpAssetsTab`, and File > Save All Assets to FTP calls `FtpAssetsControl.UploadCurrentGameAsync`. `App.FtpOperations` is the shared backend.
 
 ## Commands
 - Build (the only automated check): `dotnet build` -> `bin/Debug/net10.0/linux-x64/`. There is no test project or sample asset fixture; `dotnet test` does nothing, so verify asset changes by building and manually loading/saving a real file.

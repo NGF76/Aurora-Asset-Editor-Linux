@@ -1,0 +1,187 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="AuroraAssetEditorLinux.Controls.FtpAssetsControl"
+             Background="WhiteSmoke">
+
+    <Grid Margin="10, 10, 10, 0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ============ الصف 0: الإعدادات ============ -->
+        <Expander x:Name="SettingsExpander"
+                  Grid.Row="0"
+                  Header="Settings"
+                  IsExpanded="True"
+                  BorderBrush="Black">
+            <Grid Margin="10, 0, 10, 5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="130" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0"
+                           Text="IP Address:"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Margin="0, 5, 10, 5" />
+                <TextBox x:Name="IpBox"
+                         Grid.Row="0" Grid.Column="1"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Center"
+                         Margin="0, 5" />
+
+                <TextBlock Grid.Row="0" Grid.Column="2"
+                           Text="Port:"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Margin="10, 5, 10, 5" />
+                <TextBox x:Name="PortBox"
+                         Grid.Row="0" Grid.Column="3"
+                         Text="21"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Center"
+                         Margin="0, 5" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0"
+                           Text="Username:"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Margin="0, 5, 10, 5" />
+                <TextBox x:Name="UserBox"
+                         Grid.Row="1" Grid.Column="1"
+                         Text="xboxftp"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Center"
+                         Margin="0, 5" />
+
+                <TextBlock Grid.Row="1" Grid.Column="2"
+                           Text="Password:"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Margin="10, 5, 10, 5" />
+                <TextBox x:Name="PassBox"
+                         Grid.Row="1" Grid.Column="3"
+                         Text="xboxftp"
+                         PasswordChar="*"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Center"
+                         Margin="0, 5" />
+
+                <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4"
+                            Orientation="Horizontal">
+                    <Button x:Name="TestConnectionButton"
+                            Content="Test Connection"
+                            Margin="0, 5"
+                            Padding="10, 5" />
+                    <Button x:Name="SaveSettingsButton"
+                            Content="Save Settings"
+                            Margin="5, 5"
+                            Padding="10, 5" />
+                </StackPanel>
+            </Grid>
+        </Expander>
+
+        <!-- ============ الصف 1: الأزرار ============ -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0, 5, 0, 0">
+            <Button x:Name="GetAssetsButton"
+                    Content="Get Available Assets"
+                    Margin="0, 0, 5, 0"
+                    Padding="10, 5" />
+            <Button x:Name="BulkDownloadButton"
+                    Content="Bulk DL"
+                    Padding="10, 5" />
+        </StackPanel>
+
+        <!-- ============ الصف 2: قائمة الأصول المتاحة ============ -->
+        <Expander Grid.Row="2"
+                  Header="Available Assets"
+                  IsExpanded="True"
+                  BorderBrush="Black"
+                  Margin="0, 5, 0, 0">
+            <Grid Margin="0, 5, 0, 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="TitleFilterBox"
+                         Grid.Row="0" Grid.Column="0"
+                         PlaceholderText="Filter on title"
+                         Margin="0, 0, 5, 0" />
+                <TextBox x:Name="TitleIdFilterBox"
+                         Grid.Row="0" Grid.Column="1"
+                         PlaceholderText="Filter on titleId"
+                         Margin="5, 0, 0, 0" />
+
+                <DataGrid x:Name="FtpAssetsBox"
+                          Grid.Row="1"
+                          Grid.ColumnSpan="2"
+                          Background="WhiteSmoke"
+                          RowBackground="WhiteSmoke"
+                          AutoGenerateColumns="False"
+                          CanUserSortColumns="False"
+                          CanUserReorderColumns="True"
+                          CanUserResizeColumns="True"
+                          SelectionMode="Single"
+                          IsReadOnly="True"
+                          MinHeight="140"
+                          Margin="0, 5, 0, 0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title" Binding="{ReflectionBinding TitleName}" Width="*" />
+                        <DataGridTextColumn Header="DatabaseID" Binding="{ReflectionBinding DatabaseId}" Width="Auto" />
+                        <DataGridTextColumn Header="TitleID" Binding="{ReflectionBinding TitleId}" Width="Auto" />
+                        <DataGridTextColumn Header="MediaID" Binding="{ReflectionBinding MediaId}" Width="Auto" />
+                        <DataGridTextColumn Header="Disc#" Binding="{ReflectionBinding DiscNum}" Width="Auto" />
+                    </DataGrid.Columns>
+
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="GetAllMenu" Header="Get All Assets" />
+                            <MenuItem x:Name="GetBoxartMenu" Header="Get Boxart" />
+                            <MenuItem x:Name="GetBackgroundMenu" Header="Get Background" />
+                            <MenuItem x:Name="GetIconBannerMenu" Header="Get Icon/Banner" />
+                            <MenuItem x:Name="GetScreenshotsMenu" Header="Get Screenshots" />
+                            <Separator />
+                            <MenuItem x:Name="SaveAllMenu" Header="Save All Assets" />
+                            <MenuItem x:Name="SaveBoxartMenu" Header="Save Boxart" />
+                            <MenuItem x:Name="SaveBackgroundMenu" Header="Save Background" />
+                            <MenuItem x:Name="SaveIconBannerMenu" Header="Save Icon/Banner" />
+                            <MenuItem x:Name="SaveScreenshotsMenu" Header="Save Screenshots" />
+                            <Separator />
+                            <MenuItem x:Name="RemoveAllMenu" Header="Remove All Assets" />
+                            <MenuItem x:Name="RemoveBoxartMenu" Header="Remove Boxart" />
+                            <MenuItem x:Name="RemoveBackgroundMenu" Header="Remove Background" />
+                            <MenuItem x:Name="RemoveIconBannerMenu" Header="Remove Icon/Banner" />
+                            <MenuItem x:Name="RemoveScreenshotsMenu" Header="Remove Screenshots" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                </DataGrid>
+            </Grid>
+        </Expander>
+
+        <!-- ============ الصف 3: شريط الحالة ============ -->
+        <Border Grid.Row="3" Background="WhiteSmoke">
+            <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0, 5, 0, 0" />
+        </Border>
+    </Grid>
+</UserControl>

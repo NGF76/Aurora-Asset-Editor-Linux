@@ -61,6 +61,7 @@ namespace AuroraAssetEditorLinux
         private readonly MenuItem[] _boxartMenu;
         private readonly IconBannerControl _iconBanner;
         private readonly object[] _iconBannerMenu;
+        private readonly FtpAssetsControl _ftpAssets;
         private readonly ScreenshotsControl _screenshots;
         private readonly MenuItem[] _screenshotsMenu;
 
@@ -80,6 +81,7 @@ namespace AuroraAssetEditorLinux
             CreateNewAssetMenu.Click += CreateNewAssetMenu_Click;
             LoadAssetMenu.Click += LoadAssetOnClick;
             SaveAllAssetsMenu.Click += SaveAllAssetsMenu_Click;
+            FtpUpload.Click += async (s, e) => await _ftpAssets.UploadCurrentGameAsync();
             SaveBoxartMenu.Click += (s, e) => _boxart.Save();
             SaveBackgroundMenu.Click += (s, e) => _background.Save();
             SaveScreenshotsMenu.Click += (s, e) => _screenshots.Save();
@@ -149,12 +151,8 @@ namespace AuroraAssetEditorLinux
             #endregion
 
             OnlineAssetsTab.Content = new OnlineAssetsControl(this, _boxart, _background, _iconBanner, _screenshots);
-            FtpAssetsTab.Content = new TextBlock
-            {
-                Text = "FTP asset controls are unavailable in this build.",
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-            };
+            _ftpAssets = new FtpAssetsControl(this, _boxart, _background, _iconBanner, _screenshots);
+            FtpAssetsTab.Content = _ftpAssets;
         }
 
         private void OnGameChanged()

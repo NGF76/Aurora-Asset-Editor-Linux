@@ -54,6 +54,11 @@ namespace AuroraAssetEditorLinux
         /// </summary>
         public bool CoverArtOnly => CoverArtOnlyChk?.IsChecked ?? true;
 
+        /// <summary>
+        /// When set, covers come from XboxUnity instead of the Internet Archive dump.
+        /// </summary>
+        public bool UnitySource => UnitySourceChk?.IsChecked ?? false;
+
         private async void LoadLocalesAsync()
         {
             try

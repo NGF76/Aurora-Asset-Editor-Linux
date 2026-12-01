@@ -184,8 +184,12 @@ namespace AuroraAssetEditorLinux.Controls
         {
             var sourceIndex = SourceBox.SelectedIndex;
             LocaleGrid.IsVisible = sourceIndex == (int)OnlineAssetSources.XboxComOption;
-            KeywordsBox.IsVisible = sourceIndex != (int)OnlineAssetSources.ArchiveOption;
-            KeywordsButton.IsVisible = sourceIndex != (int)OnlineAssetSources.ArchiveOption;
+
+            // Only XboxUnity supports keyword lookups; the catalog and the archive
+            // sources are searched by TitleID.
+            var supportsKeywords = sourceIndex == (int)OnlineAssetSources.XboxUnityOption;
+            KeywordsBox.IsVisible = supportsKeywords;
+            KeywordsButton.IsVisible = supportsKeywords;
             DownloadAllButton.IsVisible = false;
             ResultBox.ItemsSource = null;
             SearchResultCount.Text = "0";
@@ -309,11 +313,11 @@ namespace AuroraAssetEditorLinux.Controls
 
         private void PerformXboxComSearch(SearchType searchType)
         {
+            if (searchType != SearchType.TitleId)
+                return;
+
             var locale = GetSelectedLocale();
-            
-            _xboxResult = searchType == SearchType.TitleId
-                ? _xboxAssetDownloader.GetTitleInfo(_titleId, locale)
-                : _xboxAssetDownloader.GetTitleInfo(_keywords, locale);
+            _xboxResult = _xboxAssetDownloader.GetTitleInfo(_titleId, locale);
         }
 
         private void PerformArchiveSearch()
