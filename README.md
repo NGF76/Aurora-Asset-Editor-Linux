@@ -6,9 +6,9 @@
 
 ## Status
 
-**Published and available — v1.2.0.**
+**Published and available — v1.3.0.**
 
-The project is released with native `.deb` and `.AppImage` packages. Feedback and contributions are still welcome.
+The project is released with native `.deb` and `.pacman` packages. Feedback and contributions are still welcome.
 
 ---
 
