@@ -41,7 +41,7 @@
 
                 <MenuItem x:Name="SettingsMenu" Header="Settings">
                     <MenuItem x:Name="AutoResizeImages" Header="Auto Resize Images" />
-                    <MenuItem x:Name="UseCompression" Header="Use Compression" />
+                    <MenuItem x:Name="UseCompression" Header="Use Compression" ToggleType="CheckBox" />
                 </MenuItem>
 
                 <MenuItem x:Name="EditMenu" Header="Edit" />

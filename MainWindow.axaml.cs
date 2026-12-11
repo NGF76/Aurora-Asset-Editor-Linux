@@ -247,6 +247,9 @@ namespace AuroraAssetEditorLinux
 
         private async void SaveAllAssetsMenu_Click(object? sender, EventArgs e)
         {
+            if (!await ConfirmTitleAndDbIdAsync())
+                return;
+
             var folder = await FolderBrowserDialogAsync("Select a folder to save all Aurora assets");
             if (string.IsNullOrWhiteSpace(folder))
                 return;
@@ -255,6 +258,23 @@ namespace AuroraAssetEditorLinux
             _background.Save(Path.Combine(folder, GetAssetFilename("BK", "background.asset")));
             _iconBanner.Save(Path.Combine(folder, GetAssetFilename("GL", "icon_banner.asset")));
             _screenshots.Save(Path.Combine(folder, GetAssetFilename("SS", "screenshots.asset")));
+        }
+
+        /// <summary>
+        /// Asks the user to confirm (or correct) the TitleID and DatabaseID before
+        /// a bulk save. Returns false when the dialog is cancelled.
+        /// </summary>
+        private async Task<bool> ConfirmTitleAndDbIdAsync()
+        {
+            var idDialog = new TitleAndDbIdDialog(this, "Confirm Title ID and Database ID");
+            await idDialog.ShowDialog(this);
+            if (idDialog.DialogResult != true)
+                return false;
+
+            GlobalState.CurrentGame.TitleId = idDialog.TitleId.ToUpperInvariant();
+            GlobalState.CurrentGame.DbId = idDialog.DbId.ToUpperInvariant();
+            GlobalState.RaiseGameChanged();
+            return true;
         }
 
         // ============ دوال تحميل الملفات ============

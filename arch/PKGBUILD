@@ -1,0 +1,63 @@
+# Maintainer: NGF76 <your-email@example.com>
+pkgname=aurora-asset-editor
+pkgver=1.2.0
+pkgrel=1
+pkgdesc='A tool for modifying Aurora game assets on Linux'
+arch=('x86_64')
+url='https://github.com/NGF76/Aurora-Asset-Editor-Linux'
+license=('custom:Unlicense')
+depends=(
+  'ca-certificates'
+  'fontconfig'
+  'gcc-libs'
+  'glibc'
+  'icu'
+  'krb5'
+  'libglvnd'
+  'libice'
+  'libsm'
+  'libx11'
+  'mesa'
+  'openssl'
+  'tzdata'
+  'zlib'
+)
+makedepends=('dotnet-sdk')
+# The published app bundles native .NET libraries that break when stripped.
+options=('!strip' '!debug')
+source=()
+sha256sums=()
+
+build() {
+  mkdir -p "$srcdir"
+  dotnet publish "$startdir/../AuroraAssetEditorLinux.csproj" \
+    --configuration Release \
+    --runtime linux-x64 \
+    --self-contained true \
+    --output "$srcdir/publish" \
+    -p:Version="$pkgver" \
+    -p:DebugType=None \
+    -p:DebugSymbols=false
+}
+
+package() {
+  install -d "$pkgdir/usr/lib/$pkgname" "$pkgdir/usr/bin" \
+    "$pkgdir/usr/share/applications"
+
+  cp -a "$srcdir/publish/." "$pkgdir/usr/lib/$pkgname/"
+  chmod 755 "$pkgdir/usr/lib/$pkgname/AuroraAssetEditorLinux"
+
+  cat > "$pkgdir/usr/bin/$pkgname" <<'EOF'
+#!/bin/sh
+exec /usr/lib/aurora-asset-editor/AuroraAssetEditorLinux "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/$pkgname"
+
+  install -Dm644 "$startdir/../aurora-asset-editor.desktop" \
+    "$pkgdir/usr/share/applications/aurora-asset-editor.desktop"
+
+  for size in 64 128 256 512; do
+    install -Dm644 "$startdir/../Icons/Aurour.${size}x${size}.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$pkgname.png"
+  done
+}

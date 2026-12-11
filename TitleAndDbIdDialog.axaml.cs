@@ -19,9 +19,12 @@ namespace AuroraAssetEditorLinux
 
         public string AssetId => $"{TitleIdBox?.Text ?? string.Empty}_{DbIdBox?.Text ?? string.Empty}";
 
-        public TitleAndDbIdDialog(Window? owner)
+        public TitleAndDbIdDialog(Window? owner, string? title = null)
         {
             InitializeComponent();
+
+            if (!string.IsNullOrWhiteSpace(title))
+                Title = title;
 
             // تعيين النافذة الأم
             if (owner != null)

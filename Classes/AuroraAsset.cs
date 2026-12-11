@@ -245,8 +245,7 @@ namespace AuroraAssetEditorLinux.Classes
                 var data = ImageToRawArgb(img);
                 byte[] video = new byte[0], header = new byte[0];
 
-                // TODO: استبدال AuroraAssetDll بمعالجة محلية
-                // هذا يحتاج إلى مكتبة خارجية لمعالجة الصور
+                // Encode using the managed Xenos codec (ARGB or DXT5).
                 if (!ProcessImageToAsset(data, img.Width, img.Height, useCompression, ref header, ref video))
                     return false;
 
@@ -260,7 +259,7 @@ namespace AuroraAssetEditorLinux.Classes
                 var imageData = new byte[0];
                 int imageWidth, imageHeight;
 
-                // TODO: استبدال AuroraAssetDll بمعالجة محلية
+                // Decode using the managed Xenos codec.
                 if (!ProcessAssetToImage(ref EntryTable.Entries[index].TextureHeader, ref videoData, ref imageData, out imageWidth, out imageHeight))
                     return;
 
@@ -268,7 +267,7 @@ namespace AuroraAssetEditorLinux.Classes
                 EntryTable.Entries[index].ImageData = RawArgbToImage(imageData, imageWidth, imageHeight);
             }
 
-            // ========== دوال بديلة لمعالجة الصور (تحتاج إلى تنفيذ) ==========
+            // ========== Managed image <-> asset conversion ==========
 
             private static bool ProcessImageToAsset(byte[] data, int width, int height, bool useCompression, ref byte[] header, ref byte[] video)
             {

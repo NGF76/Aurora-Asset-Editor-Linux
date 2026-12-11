@@ -23,3 +23,8 @@ error.log
 # NuGet
 *.nupkg
 packages/
+
+# Arch Linux packaging
+arch/src/
+arch/pkg/
+arch/*.pkg.tar.zst

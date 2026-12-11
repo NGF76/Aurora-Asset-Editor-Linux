@@ -52,6 +52,7 @@ Connect to your console, download `Content.db`, then get, save or remove assets 
 - Read and write Aurora `.asset` files (RXEA container, big-endian) and read FSD `.assets` files.
 - **Online Assets** tab: search the Xbox Live catalog by Title ID for icons, banners, backgrounds and screenshots; fetch covers from XboxUnity or the Internet Archive.
 - **FTP Assets** tab: test the console connection, download `Content.db`, filter titles, and get/save/remove assets per title with progress and status reporting.
+- **File → Save All Assets** asks you to confirm (or correct) the Title ID and Database ID, then writes all four asset files using the confirmed Title ID in their names.
 - **File → Save All Assets to FTP** uploads the currently selected game's four asset files in one step.
 - Bulk cover download for a filtered set of titles, with locale selection and optional replacement of existing assets.
 - Cross-platform Avalonia UI with a light theme that works on X11 and Wayland.
@@ -118,6 +119,7 @@ dotnet run
 
 - **AppImage**: `Deploy/OUT/AuroraAssetEditorLinux.x86_64.AppImage` (make it executable and run).
 - **Debian package**: `aurora-asset-editor_<version>_amd64.deb`.
+- **Arch Linux package**: `arch/aurora-asset-editor-<version>-1-x86_64.pkg.tar.zst` (install with `sudo pacman -U <file>`).
 
 ### Packaging
 
@@ -130,6 +132,10 @@ make-deb app.debspec
 
 # AppImage (requires PupNet Deploy)
 pupnet AuroraAssetEditorLinux.pupnet.conf -k appimage -y
+
+# Arch Linux package (requires base-devel and dotnet-sdk)
+cd arch
+makepkg -f
 ```
 
 ---
@@ -142,12 +148,13 @@ pupnet AuroraAssetEditorLinux.pupnet.conf -k appimage -y
 
 ### Aurora asset conversion on Linux
 
-The built-in C# codec handles uncompressed 32-bit ARGB Xenos textures only:
+The built-in C# codec handles uncompressed 32-bit ARGB and compressed DXT1/DXT3/DXT5 Xenos textures:
 
-- Loading a compressed texture and saving with **Settings → Use Compression** enabled is not supported; the asset entry is left unchanged.
-- DDS entries in FSD `.assets` files are not decoded.
+- Saving with **Settings → Use Compression** enabled encodes the image as DXT5 (BC3) using the same header fields, 8-in-16 endianness and 32-block row padding as the original `AuroraAsset.dll`.
+- Compressed textures load directly; uncompressed textures remain byte-for-byte compatible with the native encoder.
+- DDS entries in FSD `.assets` files are still not decoded.
 
-Keep **Use Compression** off unless compressed Xenos tiling is implemented.
+**Use Compression** is optional: leave it off for lossless ARGB output, or enable it for smaller files.
 
 ---
 
@@ -161,7 +168,7 @@ Keep **Use Compression** off unless compressed Xenos tiling is implemented.
 - [Done] Online Assets: Xbox Live catalog, XboxUnity and Internet Archive covers
 - [Done] FTP Assets: console `Content.db` browsing and per-title asset transfer
 - [ ] Add more locale/language support
-- [ ] Implement compressed Xenos texture encoding
+- [Done] Implement compressed Xenos texture encoding (DXT5)
 
 ---
 
