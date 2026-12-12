@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using System;
 using System.Threading.Tasks;
+using AuroraAssetEditorLinux.Classes;
 
 namespace AuroraAssetEditorLinux.Dialogs
 {
@@ -13,6 +14,7 @@ namespace AuroraAssetEditorLinux.Dialogs
         public CustomMessageBox()
         {
             InitializeComponent();
+            Localization.Apply(this);
 
             OkButton.Click += OnOkClick;
             CancelButton.Click += OnCancelClick;
@@ -30,11 +32,11 @@ namespace AuroraAssetEditorLinux.Dialogs
             Close();
         }
 
-        public static async Task<bool?> ShowAsync(Window? parent, string message, string title = "Message", bool showCancel = true)
+        public static async Task<bool?> ShowAsync(Window? parent, string message, string? title = null, bool showCancel = true)
         {
             var dialog = new CustomMessageBox
             {
-                Title = title,
+                Title = title ?? Localization.T("Message"),
                 MessageText = { Text = message }
             };
 

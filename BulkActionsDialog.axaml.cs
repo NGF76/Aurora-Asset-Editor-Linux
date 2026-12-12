@@ -32,6 +32,7 @@ namespace AuroraAssetEditorLinux
 
             // تحميل اللغات
             LoadLocalesAsync();
+            Localization.Apply(this);
         }
 
         /// <summary>

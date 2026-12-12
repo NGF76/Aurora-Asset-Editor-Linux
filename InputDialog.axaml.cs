@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using System;
+using AuroraAssetEditorLinux.Classes;
 
 namespace AuroraAssetEditorLinux
 {
@@ -15,6 +16,7 @@ namespace AuroraAssetEditorLinux
         public InputDialog(Window? owner, string information, string defaultValue = "")
         {
             InitializeComponent();
+            Localization.Apply(this);
 
             // تعيين النافذة الأم
             if (owner != null)

@@ -24,6 +24,14 @@
 - **Settings > Use Compression is functional**: it selects DXT5 encoding for newly saved entries; leave it off for lossless ARGB.
 - `AuroraAssetDll.ProcessDDSToImage` always returns `false`, so DDS entries in FSD `.assets` do not load.
 
+## Localization
+- `Classes/Localization.cs` is the single runtime localizer. Catalogs live in `Localization/<code>.json` (embedded resources), the English key list is `Localization/keys.txt`, and `Localization.Initialize()` runs in `Program.Main` before Avalonia starts.
+- Keys are the original English UI strings. Use `Localization.T("...")` for labels/titles and `Localization.F("... {0}", args)` for formatted messages. XAML literals do not need markup extensions: `Localization.Apply(window)` walks controls, caches the English text and applies the active catalog; `ApplyAll()` re-applies it to every open window on language changes.
+- Create code-generated menus with `Localization.CreateMenuItem("English key")` so their headers update at runtime. `Localization.Apply` also covers attached `ContextMenu`s, `ToolTip.Tip`, `TextBox.Watermark`/`PlaceholderText` and `DataGridColumn.Header`.
+- Arabic (and other RTL codes) sets `FlowDirection.RightToLeft` on the window. Keep the light-theme `App.axaml` setting untouched.
+- Adding a UI string: add the exact English literal to `Localization/keys.txt` and to every `Localization/*.json`. Missing translations fall back to English, so a partial catalog is safe but shows mixed-language UI.
+- The selected language persists in `~/.config/AuroraAssetEditor/language.txt`. Supported codes: `en`, `ar`, `de`, `es`, `fr`, `ja`, `pt-BR`, `ru`, `zh-Hans`.
+
 ## Gotchas
 - Two `GlobalState` classes exist. The live one is `AuroraAssetEditorLinux.GlobalState` in `MainWindow.axaml.cs` (`GameData`); `Helpers/GlobalState.cs` (`Game`) is dead code. Edit the live one.
 - `App.axaml` pins `RequestedThemeVariant="Light"` as a fix for blank UI on Wayland. Do not switch it back to `Default` without testing Wayland.

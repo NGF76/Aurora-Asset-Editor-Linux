@@ -1,6 +1,6 @@
 # Maintainer: NGF76 <your-email@example.com>
 pkgname=aurora-asset-editor
-pkgver=1.2.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='A tool for modifying Aurora game assets on Linux'
 arch=('x86_64')

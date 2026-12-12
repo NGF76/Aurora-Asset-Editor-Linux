@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using AuroraAssetEditorLinux.Classes;
 
 namespace AuroraAssetEditorLinux;
 
@@ -10,6 +11,7 @@ public partial class App : Application
 
     public override void Initialize()
     {
+        Localization.Initialize();
         AvaloniaXamlLoader.Load(this);
     }
 

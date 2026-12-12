@@ -77,6 +77,7 @@ namespace AuroraAssetEditorLinux.Controls
 
             // تحميل الصور الافتراضية
             LoadDefaultImages();
+            Localization.Apply(this);
         }
 
         private void LoadDefaultImages()
@@ -95,11 +96,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerSaveOptions
             {
-                Title = "Save Icon/Banner To File",
+                Title = Localization.T("Save Icon/Banner To File"),
                 SuggestedFileName = _main.GetAssetFilename("GL", "icon_banner.asset"),
                 FileTypeChoices = new[]
                 {
-                    new FilePickerFileType("Asset File") { Patterns = new[] { "*.asset" } }
+                    new FilePickerFileType(Localization.T("Asset File")) { Patterns = new[] { "*.asset" } }
                 }
             };
 
@@ -206,7 +207,7 @@ namespace AuroraAssetEditorLinux.Controls
             var img = _assetFile.GetIcon();
             if (img != null)
             {
-                await MainWindow.SaveToFile(img, "Select where to save the Icon", "icon.png", this);
+                await MainWindow.SaveToFile(img, Localization.T("Select where to save the Icon"), "icon.png", this);
             }
         }
 
@@ -217,11 +218,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerOpenOptions
             {
-                Title = "Select new Icon",
+                Title = Localization.T("Select new Icon"),
                 AllowMultiple = false,
                 FileTypeFilter = new[]
                 {
-                    new FilePickerFileType("Images") 
+                    new FilePickerFileType(Localization.T("Images")) 
                     { 
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.tif", "*.tiff" } 
                     }
@@ -242,7 +243,7 @@ namespace AuroraAssetEditorLinux.Controls
                 }
                 catch (Exception ex)
                 {
-                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, $"Error loading image: {ex.Message}", "Error", false);
+                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, Localization.F("Error loading image: {0}", ex.Message), Localization.T("Error"), false);
                 }
             }
             _main.BusyIndicator.IsVisible = false;
@@ -255,7 +256,7 @@ namespace AuroraAssetEditorLinux.Controls
             var img = _assetFile.GetBanner();
             if (img != null)
             {
-                await MainWindow.SaveToFile(img, "Select where to save the Banner", "banner.png", this);
+                await MainWindow.SaveToFile(img, Localization.T("Select where to save the Banner"), "banner.png", this);
             }
         }
 
@@ -266,11 +267,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerOpenOptions
             {
-                Title = "Select new Banner",
+                Title = Localization.T("Select new Banner"),
                 AllowMultiple = false,
                 FileTypeFilter = new[]
                 {
-                    new FilePickerFileType("Images") 
+                    new FilePickerFileType(Localization.T("Images")) 
                     { 
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.tif", "*.tiff" } 
                     }
@@ -291,7 +292,7 @@ namespace AuroraAssetEditorLinux.Controls
                 }
                 catch (Exception ex)
                 {
-                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, $"Error loading image: {ex.Message}", "Error", false);
+                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, Localization.F("Error loading image: {0}", ex.Message), Localization.T("Error"), false);
                 }
             }
             _main.BusyIndicator.IsVisible = false;

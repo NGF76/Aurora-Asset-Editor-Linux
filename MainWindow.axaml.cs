@@ -69,11 +69,8 @@ namespace AuroraAssetEditorLinux
         {
             InitializeComponent();
 
-            var ver = Assembly.GetAssembly(typeof(MainWindow))?.GetName().Version;
-            if (ver != null)
-            {
-                Title = string.Format(Title?.ToString() ?? "Aurora Asset Editor v{0}.{1}.{2}", ver.Major, ver.Minor, ver.Build);
-            }
+            UpdateTitle();
+            BuildLanguageMenu();
 
             DataContext = GlobalState.CurrentGame;
             GlobalState.GameChanged += OnGameChanged;
@@ -99,9 +96,9 @@ namespace AuroraAssetEditorLinux
             _boxart = new BoxartControl(this);
             BoxartTab.Content = _boxart;
             _boxartMenu = new[] {
-                new MenuItem { Header = "Save Cover To File" },
-                new MenuItem { Header = "Crop Cover to 2:3" },
-                new MenuItem { Header = "Select new Cover" }
+                Localization.CreateMenuItem("Save Cover To File"),
+                Localization.CreateMenuItem("Crop Cover to 2:3"),
+                Localization.CreateMenuItem("Select new Cover")
             };
             _boxartMenu[0].Click += _boxart.SaveImageToFileOnClick;
             _boxartMenu[1].Click += _boxart.CropCover;
@@ -112,8 +109,8 @@ namespace AuroraAssetEditorLinux
             _background = new BackgroundControl(this);
             BackgroundTab.Content = _background;
             _backgroundMenu = new[] {
-                new MenuItem { Header = "Save Background To File" },
-                new MenuItem { Header = "Select new Background" }
+                Localization.CreateMenuItem("Save Background To File"),
+                Localization.CreateMenuItem("Select new Background")
             };
             _backgroundMenu[0].Click += _background.SaveImageToFileOnClick;
             _backgroundMenu[1].Click += _background.SelectNewBackground;
@@ -123,11 +120,11 @@ namespace AuroraAssetEditorLinux
             _iconBanner = new IconBannerControl(this);
             IconBannerTab.Content = _iconBanner;
             _iconBannerMenu = new object[] {
-                new MenuItem { Header = "Save Icon To File" },
-                new MenuItem { Header = "Select new Icon" },
+                Localization.CreateMenuItem("Save Icon To File"),
+                Localization.CreateMenuItem("Select new Icon"),
                 new Separator(),
-                new MenuItem { Header = "Save Banner To File" },
-                new MenuItem { Header = "Select new Banner" }
+                Localization.CreateMenuItem("Save Banner To File"),
+                Localization.CreateMenuItem("Select new Banner")
             };
             ((MenuItem)_iconBannerMenu[0]).Click += _iconBanner.SaveIconToFileOnClick;
             ((MenuItem)_iconBannerMenu[1]).Click += _iconBanner.SelectNewIcon;
@@ -139,10 +136,10 @@ namespace AuroraAssetEditorLinux
             _screenshots = new ScreenshotsControl(this);
             ScreenshotsTab.Content = _screenshots;
             _screenshotsMenu = new[] {
-                new MenuItem { Header = "Save Screenshot To File" },
-                new MenuItem { Header = "Replace Screenshot" },
-                new MenuItem { Header = "Add new Screenshot(s)" },
-                new MenuItem { Header = "Remove screenshot" }
+                Localization.CreateMenuItem("Save Screenshot To File"),
+                Localization.CreateMenuItem("Replace Screenshot"),
+                Localization.CreateMenuItem("Add new Screenshot(s)"),
+                Localization.CreateMenuItem("Remove screenshot")
             };
             _screenshotsMenu[0].Click += _screenshots.SaveImageToFileOnClick;
             _screenshotsMenu[1].Click += _screenshots.SelectNewScreenshot;
@@ -153,6 +150,51 @@ namespace AuroraAssetEditorLinux
             OnlineAssetsTab.Content = new OnlineAssetsControl(this, _boxart, _background, _iconBanner, _screenshots);
             _ftpAssets = new FtpAssetsControl(this, _boxart, _background, _iconBanner, _screenshots);
             FtpAssetsTab.Content = _ftpAssets;
+
+            Localization.Apply(this);
+            Localization.LanguageChanged += OnLanguageChanged;
+        }
+
+        private void UpdateTitle()
+        {
+            var ver = Assembly.GetAssembly(typeof(MainWindow))?.GetName().Version;
+            if (ver == null)
+                return;
+
+            Title = Localization.F("Aurora Asset Editor Linux v{0}.{1}.{2} by NGF76",
+                ver.Major, ver.Minor, ver.Build);
+        }
+
+        private void BuildLanguageMenu()
+        {
+            LanguageMenu.Items.Clear();
+            foreach (var language in Localization.Languages)
+            {
+                var item = new MenuItem
+                {
+                    Header = language.NativeName,
+                    Tag = language.Code,
+                    ToggleType = MenuItemToggleType.Radio,
+                    IsChecked = string.Equals(language.Code, Localization.CurrentLanguage, StringComparison.OrdinalIgnoreCase)
+                };
+                item.Click += (_, _) => Localization.SetLanguage(language.Code);
+                LanguageMenu.Items.Add(item);
+            }
+        }
+
+        private void UpdateLanguageChecks()
+        {
+            foreach (var item in LanguageMenu.Items.OfType<MenuItem>())
+            {
+                if (item.Tag is string code)
+                    item.IsChecked = string.Equals(code, Localization.CurrentLanguage, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        private void OnLanguageChanged()
+        {
+            UpdateTitle();
+            UpdateLanguageChecks();
         }
 
         private void OnGameChanged()
@@ -188,14 +230,14 @@ namespace AuroraAssetEditorLinux
             if (idDialog.DialogResult != true)
                 return;
 
-            var folder = await FolderBrowserDialogAsync("Select the game folder containing the cover image");
+            var folder = await FolderBrowserDialogAsync(Localization.T("Select the game folder containing the cover image"));
             if (string.IsNullOrWhiteSpace(folder))
                 return;
 
             var coverFile = FindCoverImage(folder);
             if (coverFile == null)
             {
-                await ShowMessageAsync("No supported image was found in the selected folder.", "Create New Asset");
+                await ShowMessageAsync(Localization.T("No supported image was found in the selected folder."), Localization.T("Create New Asset"));
                 return;
             }
 
@@ -218,7 +260,7 @@ namespace AuroraAssetEditorLinux
             catch (Exception ex)
             {
                 SaveError(ex);
-                await ShowMessageAsync($"Error loading the cover image:\n\n{ex.Message}", "Create New Asset");
+                await ShowMessageAsync(Localization.F("Error loading the cover image: {0}", ex.Message), Localization.T("Create New Asset"));
             }
         }
 
@@ -250,7 +292,7 @@ namespace AuroraAssetEditorLinux
             if (!await ConfirmTitleAndDbIdAsync())
                 return;
 
-            var folder = await FolderBrowserDialogAsync("Select a folder to save all Aurora assets");
+            var folder = await FolderBrowserDialogAsync(Localization.T("Select a folder to save all Aurora assets"));
             if (string.IsNullOrWhiteSpace(folder))
                 return;
 
@@ -266,7 +308,7 @@ namespace AuroraAssetEditorLinux
         /// </summary>
         private async Task<bool> ConfirmTitleAndDbIdAsync()
         {
-            var idDialog = new TitleAndDbIdDialog(this, "Confirm Title ID and Database ID");
+            var idDialog = new TitleAndDbIdDialog(this, Localization.T("Confirm Title ID and Database ID"));
             await idDialog.ShowDialog(this);
             if (idDialog.DialogResult != true)
                 return false;
@@ -328,13 +370,13 @@ namespace AuroraAssetEditorLinux
                 }
                 else
                 {
-                    await ShowMessageAsync($"ERROR: {filename} Doesn't contain any Assets", "ERROR");
+                    await ShowMessageAsync(Localization.F("ERROR: {0} Doesn't contain any Assets", filename), Localization.T("ERROR"));
                 }
             }
             catch (Exception ex)
             {
                 SaveError(ex);
-                await ShowMessageAsync($"ERROR: While processing {filename}\n\n{ex.Message}\n\nSee error.log for more details", "ERROR");
+                await ShowMessageAsync(Localization.F("ERROR: While processing {0}: {1} - see error.log for more details", filename, ex.Message), Localization.T("ERROR"));
             }
         }
 
@@ -355,13 +397,13 @@ namespace AuroraAssetEditorLinux
                 }
                 else
                 {
-                    await ShowMessageAsync($"ERROR: {filename} Doesn't contain any Assets", "ERROR");
+                    await ShowMessageAsync(Localization.F("ERROR: {0} Doesn't contain any Assets", filename), Localization.T("ERROR"));
                 }
             }
             catch (Exception ex)
             {
                 SaveError(ex);
-                await ShowMessageAsync($"ERROR: While processing {filename}\n\n{ex.Message}\n\nSee error.log for more details", "ERROR");
+                await ShowMessageAsync(Localization.F("ERROR: While processing {0}: {1} - see error.log for more details", filename, ex.Message), Localization.T("ERROR"));
             }
         }
 
@@ -484,7 +526,7 @@ namespace AuroraAssetEditorLinux
             {
                 if (i + 1 < parts.Length)
                 {
-                    var name = parts[i].Trim();
+                    var name = Localization.T(parts[i].Trim());
                     var patterns = parts[i + 1].Split(';')
                         .Select(p => p.Trim())
                         .Where(p => !string.IsNullOrEmpty(p))
@@ -571,6 +613,7 @@ namespace AuroraAssetEditorLinux
         protected override void OnClosing(WindowClosingEventArgs e)
         {
             GlobalState.GameChanged -= OnGameChanged;
+            Localization.LanguageChanged -= OnLanguageChanged;
             base.OnClosing(e);
         }
 
@@ -584,7 +627,7 @@ namespace AuroraAssetEditorLinux
             {
                 Title = title,
                 SuggestedFileName = defaultFilename,
-                FileTypeChoices = new[] { new FilePickerFileType("PNG Image") { Patterns = new[] { "*.png" } } }
+                FileTypeChoices = new[] { new FilePickerFileType(Localization.T("PNG Image")) { Patterns = new[] { "*.png" } } }
             });
             if (result == null)
                 return;

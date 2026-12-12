@@ -5,6 +5,7 @@ using Avalonia.Interactivity;
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using AuroraAssetEditorLinux.Classes;
 using AuroraAssetEditorLinux.Helpers;
 
 namespace AuroraAssetEditorLinux
@@ -53,6 +54,7 @@ namespace AuroraAssetEditorLinux
 
             // تحديث حالة زر OK في البداية
             UpdateOkButtonState();
+            Localization.Apply(this);
         }
 
         private void OnOkClick(object? sender, RoutedEventArgs e)

@@ -92,6 +92,8 @@ namespace AuroraAssetEditorLinux.Controls
 
             // ضبط المصدر الافتراضي
             SourceBox.SelectedIndex = (int)OnlineAssetSources.XboxUnityOption;
+
+            Localization.Apply(this);
         }
 
         private void InitializeMenus()
@@ -99,47 +101,47 @@ namespace AuroraAssetEditorLinux.Controls
             // قائمة الغلاف
             _coverMenu = new object[]
             {
-                new MenuItem { Header = "Save cover to file" },
-                new MenuItem { Header = "Set as cover" }
+                Localization.CreateMenuItem("Save cover to file"),
+                Localization.CreateMenuItem("Set as cover")
             };
-            ((MenuItem)_coverMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, "Select where to save the cover", "cover.png", this); };
+            ((MenuItem)_coverMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, Localization.T("Select where to save the cover"), "cover.png", this); };
             ((MenuItem)_coverMenu[1]).Click += (s, e) => { if (_currentImage != null) _boxart.Load(_currentImage); };
 
             // قائمة الأيقونة
             _iconMenu = new object[]
             {
-                new MenuItem { Header = "Save icon to file" },
-                new MenuItem { Header = "Set as icon" }
+                Localization.CreateMenuItem("Save icon to file"),
+                Localization.CreateMenuItem("Set as icon")
             };
-            ((MenuItem)_iconMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, "Select where to save the icon", "icon.png", this); };
+            ((MenuItem)_iconMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, Localization.T("Select where to save the icon"), "icon.png", this); };
             ((MenuItem)_iconMenu[1]).Click += (s, e) => { if (_currentImage != null) _iconBanner.Load(_currentImage, true); };
 
             // قائمة البانر
             _bannerMenu = new object[]
             {
-                new MenuItem { Header = "Save banner to file" },
-                new MenuItem { Header = "Set as banner" }
+                Localization.CreateMenuItem("Save banner to file"),
+                Localization.CreateMenuItem("Set as banner")
             };
-            ((MenuItem)_bannerMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, "Select where to save the banner", "banner.png", this); };
+            ((MenuItem)_bannerMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, Localization.T("Select where to save the banner"), "banner.png", this); };
             ((MenuItem)_bannerMenu[1]).Click += (s, e) => { if (_currentImage != null) _iconBanner.Load(_currentImage, false); };
 
             // قائمة الخلفية
             _backgroundMenu = new object[]
             {
-                new MenuItem { Header = "Save background to file" },
-                new MenuItem { Header = "Set as background" }
+                Localization.CreateMenuItem("Save background to file"),
+                Localization.CreateMenuItem("Set as background")
             };
-            ((MenuItem)_backgroundMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, "Select where to save the background", "background.png", this); };
+            ((MenuItem)_backgroundMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, Localization.T("Select where to save the background"), "background.png", this); };
             ((MenuItem)_backgroundMenu[1]).Click += (s, e) => { if (_currentImage != null) _background.Load(_currentImage); };
 
             // قائمة لقطات الشاشة
             _screenshotsMenu = new object[]
             {
-                new MenuItem { Header = "Save screenshot to file" },
-                new MenuItem { Header = "Replace current screenshot" },
-                new MenuItem { Header = "Add new screenshot" }
+                Localization.CreateMenuItem("Save screenshot to file"),
+                Localization.CreateMenuItem("Replace current screenshot"),
+                Localization.CreateMenuItem("Add new screenshot")
             };
-            ((MenuItem)_screenshotsMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, "Select where to save the screenshot", "screenshot.png", this); };
+            ((MenuItem)_screenshotsMenu[0]).Click += (s, e) => { if (_currentImage != null) _ = MainWindow.SaveToFile(_currentImage, Localization.T("Select where to save the screenshot"), "screenshot.png", this); };
             ((MenuItem)_screenshotsMenu[1]).Click += (s, e) => { if (_currentImage != null) _screenshots.Load(_currentImage, true); };
             ((MenuItem)_screenshotsMenu[2]).Click += (s, e) => { if (_currentImage != null) _screenshots.Load(_currentImage, false); };
         }
@@ -227,7 +229,7 @@ namespace AuroraAssetEditorLinux.Controls
             var titleIdText = TitleIdBox.Text;
             if (string.IsNullOrWhiteSpace(titleIdText) || titleIdText.Length != 8)
             {
-                StatusMessage.Text = "Please enter a valid 8-character TitleID (hex)";
+                StatusMessage.Text = Localization.T("Please enter a valid 8-character TitleID (hex)");
                 return;
             }
 
@@ -241,7 +243,7 @@ namespace AuroraAssetEditorLinux.Controls
             var keywords = KeywordsBox.Text;
             if (string.IsNullOrWhiteSpace(keywords))
             {
-                StatusMessage.Text = "Please enter search keywords";
+                StatusMessage.Text = Localization.T("Please enter search keywords");
                 return;
             }
 
@@ -255,7 +257,7 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (_isBusy)
             {
-                StatusMessage.Text = "Please wait for previous operation to complete!";
+                StatusMessage.Text = Localization.T("Please wait for previous operation to complete!");
                 return;
             }
 
@@ -268,7 +270,7 @@ namespace AuroraAssetEditorLinux.Controls
             DownloadAllButton.IsVisible = false;
 
             var sourceIndex = SourceBox.SelectedIndex;
-            StatusMessage.Text = "Downloading asset information...";
+            StatusMessage.Text = Localization.T("Downloading asset information...");
 
             try
             {
@@ -293,7 +295,7 @@ namespace AuroraAssetEditorLinux.Controls
             catch (Exception ex)
             {
                 MainWindow.SaveError(ex);
-                StatusMessage.Text = "An error has occurred, check error.log for more information...";
+                StatusMessage.Text = Localization.T("An error has occurred, check error.log for more information...");
             }
             finally
             {
@@ -342,11 +344,11 @@ namespace AuroraAssetEditorLinux.Controls
                         {
                             ResultBox.ItemsSource = _unityResult;
                             SearchResultCount.Text = _unityResult.Length.ToString();
-                            StatusMessage.Text = $"Found {_unityResult.Length} results";
+                            StatusMessage.Text = Localization.F("Found {0} results", _unityResult.Length);
                         }
                         else
                         {
-                            StatusMessage.Text = "No results found";
+                            StatusMessage.Text = Localization.T("No results found");
                         }
                         break;
 
@@ -357,11 +359,11 @@ namespace AuroraAssetEditorLinux.Controls
                             ResultBox.ItemsSource = assets;
                             SearchResultCount.Text = assets.Count.ToString();
                             DownloadAllButton.IsVisible = assets.Count > 0;
-                            StatusMessage.Text = $"Found {assets.Count} assets";
+                            StatusMessage.Text = Localization.F("Found {0} assets", assets.Count);
                         }
                         else
                         {
-                            StatusMessage.Text = "No results found";
+                            StatusMessage.Text = Localization.T("No results found");
                         }
                         break;
 
@@ -370,11 +372,11 @@ namespace AuroraAssetEditorLinux.Controls
                         {
                             ResultBox.ItemsSource = _archiveResult;
                             SearchResultCount.Text = _archiveResult.Length.ToString();
-                            StatusMessage.Text = $"Found {_archiveResult.Length} results";
+                            StatusMessage.Text = Localization.F("Found {0} results", _archiveResult.Length);
                         }
                         else
                         {
-                            StatusMessage.Text = "No results found";
+                            StatusMessage.Text = Localization.T("No results found");
                         }
                         break;
                 }
@@ -419,7 +421,7 @@ namespace AuroraAssetEditorLinux.Controls
             catch (Exception ex)
             {
                 MainWindow.SaveError(ex);
-                StatusMessage.Text = "Error loading preview";
+                StatusMessage.Text = Localization.T("Error loading preview");
             }
         }
 
@@ -427,9 +429,9 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (!asset.HaveAsset)
             {
-                StatusMessage.Text = "Downloading asset data...";
+                StatusMessage.Text = Localization.T("Downloading asset data...");
                 await Task.Run(() => asset.GetCover());
-                StatusMessage.Text = "Finished downloading asset data...";
+                StatusMessage.Text = Localization.T("Finished downloading asset data...");
                 // إعادة معالجة بعد التحميل
                 ResultBox_SelectionChanged(null, null);
                 return;
@@ -449,9 +451,9 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (!asset.HaveAsset)
             {
-                StatusMessage.Text = "Downloading asset data...";
+                StatusMessage.Text = Localization.T("Downloading asset data...");
                 await Task.Run(() => asset.GetAsset());
-                StatusMessage.Text = "Finished downloading asset data...";
+                StatusMessage.Text = Localization.T("Finished downloading asset data...");
                 ResultBox_SelectionChanged(null, null);
                 return;
             }
@@ -493,9 +495,9 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (!asset.HaveAsset)
             {
-                StatusMessage.Text = "Downloading cover...";
+                StatusMessage.Text = Localization.T("Downloading cover...");
                 await Task.Run(() => asset.GetCover());
-                StatusMessage.Text = "Finished downloading cover...";
+                StatusMessage.Text = Localization.T("Finished downloading cover...");
                 ResultBox_SelectionChanged(null, null);
                 return;
             }
@@ -512,7 +514,7 @@ namespace AuroraAssetEditorLinux.Controls
             {
                 ImagePreview.Clear(PreviewImg);
                 _currentImage = null;
-                StatusMessage.Text = "Failed to load cover image.";
+                StatusMessage.Text = Localization.T("Failed to load cover image.");
             }
         }
 
@@ -536,7 +538,7 @@ namespace AuroraAssetEditorLinux.Controls
             var assets = ResultBox.ItemsSource.OfType<XboxTitleInfo.XboxAssetInfo>().ToList();
             if (!assets.Any())
             {
-                StatusMessage.Text = "No assets found to download.";
+                StatusMessage.Text = Localization.T("No assets found to download.");
                 return;
             }
 
@@ -545,7 +547,7 @@ namespace AuroraAssetEditorLinux.Controls
             _screenshots.Reset();
 
             DownloadAllButton.IsEnabled = false;
-            StatusMessage.Text = "Downloading all assets...";
+            StatusMessage.Text = Localization.T("Downloading all assets...");
             _main.BusyIndicator.IsVisible = true;
 
             await Task.Run(() =>
@@ -575,7 +577,7 @@ namespace AuroraAssetEditorLinux.Controls
                         Dispatcher.UIThread.Invoke(() =>
                         {
                             ApplyAsset(asset.AssetType, image);
-                            StatusMessage.Text = $"Downloaded and applied {asset.AssetType} ({current}/{total})";
+                            StatusMessage.Text = Localization.F("Downloaded and applied {0} ({1}/{2})", Localization.T(asset.AssetType.ToString()), current, total);
                         });
                     }
                     catch (Exception ex)
@@ -587,7 +589,7 @@ namespace AuroraAssetEditorLinux.Controls
 
             _main.BusyIndicator.IsVisible = false;
             DownloadAllButton.IsEnabled = true;
-            StatusMessage.Text = "Finished downloading and applying all assets.";
+            StatusMessage.Text = Localization.T("Finished downloading and applying all assets.");
         }
 
         private void ApplyAsset(XboxTitleInfo.XboxAssetType type, Image<Rgba32> image)

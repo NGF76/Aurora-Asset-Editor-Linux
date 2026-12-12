@@ -6,7 +6,7 @@
 
 ## Status
 
-**Published and available — v1.2.0.**
+**Published and available — v1.4.0.**
 
 The project is released with native `.deb` and `.AppImage` packages. Feedback and contributions are still welcome.
 
@@ -55,7 +55,17 @@ Connect to your console, download `Content.db`, then get, save or remove assets 
 - **File → Save All Assets** asks you to confirm (or correct) the Title ID and Database ID, then writes all four asset files using the confirmed Title ID in their names.
 - **File → Save All Assets to FTP** uploads the currently selected game's four asset files in one step.
 - Bulk cover download for a filtered set of titles, with locale selection and optional replacement of existing assets.
+- **Interface languages**: English, العربية, Deutsch, Español, Français, 日本語, Português (Brasil), Русский and 简体中文. Pick a language from **Language** in the menu bar; the choice is applied immediately and saved to `~/.config/AuroraAssetEditor/language.txt`.
+- Arabic enables right-to-left layout across the main window and dialogs.
 - Cross-platform Avalonia UI with a light theme that works on X11 and Wayland.
+
+---
+
+## Languages
+
+The UI ships with nine languages: English, Arabic, German, Spanish, French, Japanese, Brazilian Portuguese, Russian and Simplified Chinese. Use the **Language** menu to switch at runtime — no restart is required.
+
+Translations live in `Localization/*.json` and are embedded into the executable. They are keyed by the original English text, so adding a string means adding the English key to `Localization/keys.txt` and a translation to each catalog. Missing entries fall back to English automatically.
 
 ---
 
@@ -127,8 +137,9 @@ dotnet run
 # Linux x64 self-contained publish
 dotnet publish -c Release -r linux-x64 --self-contained true -o publish
 
-# Debian package (requires the make-deb global tool)
-make-deb app.debspec
+# Debian package (after syncing publish/ into my-app-staging/usr/lib/aurora-asset-editor and
+# refreshing my-app-staging/DEBIAN/md5sums; dpkg-deb ships with dpkg)
+dpkg-deb --build --root-owner-group my-app-staging aurora-asset-editor_1.4.0_amd64.deb
 
 # AppImage (requires PupNet Deploy)
 pupnet AuroraAssetEditorLinux.pupnet.conf -k appimage -y

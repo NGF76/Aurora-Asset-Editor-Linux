@@ -1,0 +1,248 @@
+Add new Screenshot(s)
+Apply All Assets
+Auto Resize Images
+Available Assets
+Background
+Banner Preview
+Boxart/Cover
+Bulk DL
+Bulk Download Options
+Cancel
+Clear Selection
+Copies the DatabaseID to the clipboard
+Copies the TitleId to the clipboard
+Cover Art Only?
+Create New Asset File
+Crop Cover to 2:3
+DatabaseID
+DatabaseID:
+Disc#
+Edit
+Enter DatabaseID (8 hex chars)
+Enter Title ID and Database ID
+Enter TitleID (8 hex chars)
+Exit
+File
+Filter on title
+Filter on titleId
+FTP Assets
+Get All Assets
+Get Available Assets
+Get Background
+Get Boxart
+Get Icon/Banner
+Get Screenshots
+Icon Preview
+Icon/Banner
+Input
+IP Address:
+Keywords:
+Load Asset File
+Locale:
+MediaID
+Message
+No cover loaded
+OK
+Online Assets
+Password:
+Please wait while processing your request...
+Port:
+Preview
+Question:
+Remove All Assets
+Remove Background
+Remove Boxart
+Remove Icon/Banner
+Remove Screenshot
+Remove Screenshots
+Replace Existing?
+Replace Screenshot
+Save All Assets
+Save All Assets to FTP
+Save Background
+Save Background Asset
+Save Background To File
+Save Banner To File
+Save Boxart
+Save Boxart/Cover Asset
+Save Cover To File
+Save Icon To File
+Save Icon/Banner
+Save Icon/Banner Asset
+Save Screenshot To File
+Save Screenshots
+Save Screenshots Asset
+Save Settings
+Screenshots
+Search by Keywords
+Search by TitleID
+Search Result:
+Select new Background
+Select new Banner
+Select new Cover
+Select new Icon
+Select screenshot:
+Select source:
+Settings
+Test Connection
+Title
+TitleID
+TitleID:
+Unselect current game
+Use Compression
+Use XboxUnity covers?
+Username:
+Value
+Aurora Asset Editor Linux v{0}.{1}.{2} by NGF76
+Remove screenshot
+Save Cover Asset
+Select where to save the Cover
+Error loading image: {0}
+Error
+Select where to save the Background
+Select new background
+Save Icon/Banner To File
+Select where to save the Icon
+Select where to save the Banner
+Save Screenshots To File
+There is no space left for new screenshots :(
+No space left
+Select where to save the Screenshot
+Select new screenshot
+Select new screenshot(s)
+No space left for more screenshots.
+No Space
+Error loading images: {0}
+Screenshot {0}
+Save cover to file
+Set as cover
+Save icon to file
+Set as icon
+Save banner to file
+Set as banner
+Save background to file
+Set as background
+Save screenshot to file
+Replace current screenshot
+Add new screenshot
+Select where to save the cover
+Select where to save the icon
+Select where to save the banner
+Select where to save the background
+Select where to save the screenshot
+Please enter a valid 8-character TitleID (hex)
+Please enter search keywords
+Please wait for previous operation to complete!
+Downloading asset information...
+An error has occurred, check error.log for more information...
+Found {0} results
+No results found
+Found {0} assets
+Error loading preview
+Downloading asset data...
+Finished downloading asset data...
+Downloading cover...
+Finished downloading cover...
+Failed to load cover image.
+No assets found to download.
+Downloading all assets...
+Downloaded and applied {0} ({1}/{2})
+Finished downloading and applying all assets.
+Press "Get Available Assets" to load the console database.
+Enter the console FTP settings, then press Test Connection.
+Running a connection test to {0}...
+FTP settings saved.
+Save your FTP settings before loading the console database.
+Grabbing FTP asset information...
+Could not download Content.db from the console.
+Loaded {0} title(s) from the console.
+Failed to read Content.db, check error.log for more information...
+Select a title first.
+Please wait for the current operation to finish.
+No {0} asset found on the console.
+Loaded {0} from the console.
+Saved {0} to the console.
+Failed to save {0} to the console, check error.log for more information...
+Finished grabbing assets for {0}.
+Finished saving assets for {0}.
+Select a game first. Use Create New Asset, or pick a title in the FTP Assets tab.
+Finished saving all assets for {0} to the console.
+One or more assets failed to upload, check error.log for more information...
+Failed to upload the assets, check error.log for more information...
+Load the available assets first.
+Updating assets for {0} ({1}/{2})...
+Finished updating assets for {0} of {1} title(s).
+No supported image was found in the selected folder.
+Create New Asset
+Error loading the cover image: {0}
+Select a folder to save all Aurora assets
+ERROR: {0} Doesn't contain any Assets
+ERROR: While processing {0}: {1} - see error.log for more details
+ERROR
+Confirm Title ID and Database ID
+Language
+All Supported Images
+BMP (*.bmp)
+JPEG (*.jpg;*.jpeg)
+GIF (*.gif)
+TIFF (*.tif;*.tiff)
+PNG (*.png)
+All Files
+Game Cover/Boxart Asset File(defaultFilename) (GC*.asset)
+Background Asset File(defaultFilename) (BK*.asset)
+Icon/Banner Asset File(defaultFilename) (GL*.asset)
+Screenshot Asset File(defaultFilename) (SS*.asset)
+Aurora Asset Files (*.asset)
+FSD Assets Files (*.assets)
+All Files(*)
+PNG Image
+JPEG Image
+BMP Image
+Asset File
+Images
+Icon
+Banner
+Screenshot
+Cover
+boxart
+background
+icon/banner
+screenshots
+Connection test successful!
+Connection test Failed...
+Error: {0}
+Connecting to {0}...
+Connection failed to {0}
+Connection to {0} Established...
+Connection error: {0}
+Changing working directory to {0}...
+Error navigating to GameData: {0}
+Creating asset directory {0}...
+Error navigating to asset dir: {0}
+Error downloading {0}: transfer ended after {1} of {2} bytes.
+Error downloading {0}: {1}
+Error uploading {0}: {1}
+Content.db not found
+Error downloading Content.db: transfer ended after {0} of {1} bytes.
+Content.db downloaded successfully ({0} bytes)
+Error downloading Content.db: {0}
+Fetching directory: {0}
+Found {0} asset(s) for TitleID {1}
+Network error fetching directory: {0}
+Error fetching directory: {0}
+Downloading cover: {0}
+Failed to download cover: {0}
+Cover downloaded successfully ({0}x{1})
+Invalid image data received: {0}
+Network error downloading cover: {0}
+No image data received
+Downloading title/asset information...
+Parsing title/asset information...
+Found {0} asset(s) for {1}
+Failed to transfer the asset, check error.log for more information...
+Unknown
+N/A
+Official cover for {0} Rating: {1}
+Cover for {0} Rating: {1}
+Select the game folder containing the cover image
+Error downloading cover: {0}

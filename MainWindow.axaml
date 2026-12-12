@@ -46,6 +46,8 @@
 
                 <MenuItem x:Name="EditMenu" Header="Edit" />
 
+                <MenuItem x:Name="LanguageMenu" Header="Language" />
+
                 <MenuItem x:Name="GameSelector" IsVisible="False" Margin="100,0,0,0">
                     <MenuItem x:Name="GameTitleIdMenu" ToolTip.Tip="Copies the TitleId to the clipboard"/>
                     <MenuItem x:Name="GameDbIdMenu" ToolTip.Tip="Copies the DatabaseID to the clipboard"/>

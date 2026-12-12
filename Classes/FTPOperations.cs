@@ -61,7 +61,7 @@ namespace AuroraAssetEditorLinux.Classes
             {
                 try
                 {
-                    handler.Invoke(this, new FtpStatusArgs(string.Format(msg, param)));
+                    handler.Invoke(this, new FtpStatusArgs(string.Format(Localization.T(msg), param)));
                 }
                 catch (Exception ex)
                 {

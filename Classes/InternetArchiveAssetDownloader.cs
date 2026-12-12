@@ -22,14 +22,14 @@ namespace AuroraAssetEditorLinux.Classes
             Timeout = TimeSpan.FromSeconds(30)
         };
 
-        internal static void SendStatusChanged(string msg)
+        internal static void SendStatusChanged(string format, params object?[] args)
         {
             var handler = StatusChanged;
             if (handler != null)
             {
                 try
                 {
-                    handler.Invoke(null, new StatusArgs(msg));
+                    handler.Invoke(null, new StatusArgs(Localization.F(format, args)));
                 }
                 catch (Exception ex)
                 {
@@ -46,7 +46,7 @@ namespace AuroraAssetEditorLinux.Classes
             try
             {
                 string folderUrl = $"{BaseUrl}{titleFolder}/";
-                SendStatusChanged($"Fetching directory: {folderUrl}");
+                SendStatusChanged("Fetching directory: {0}", folderUrl);
 
                 string htmlContent = await _httpClient.GetStringAsync(folderUrl);
                 
@@ -61,16 +61,16 @@ namespace AuroraAssetEditorLinux.Classes
                     });
                 }
 
-                SendStatusChanged($"Found {assets.Count} asset(s) for TitleID {titleFolder}");
+                SendStatusChanged("Found {0} asset(s) for TitleID {1}", assets.Count, titleFolder);
             }
             catch (HttpRequestException ex)
             {
-                SendStatusChanged($"Network error fetching directory: {ex.Message}");
+                SendStatusChanged("Network error fetching directory: {0}", ex.Message);
                 ErrorLogger.LogError(ex, $"InternetArchiveDownloader.GetTitleInfo({titleFolder})");
             }
             catch (Exception ex)
             {
-                SendStatusChanged($"Error fetching directory: {ex.Message}");
+                SendStatusChanged("Error fetching directory: {0}", ex.Message);
                 ErrorLogger.LogError(ex, $"InternetArchiveDownloader.GetTitleInfo({titleFolder})");
             }
 
@@ -99,12 +99,12 @@ namespace AuroraAssetEditorLinux.Classes
             try
             {
                 string coverUrl = $"{BaseUrl}{asset.MainFolder}/{asset.SubFolder}/boxart.png";
-                SendStatusChanged($"Downloading cover: {coverUrl}");
+                SendStatusChanged("Downloading cover: {0}", coverUrl);
 
                 using var response = await _httpClient.GetAsync(coverUrl);
                 if (!response.IsSuccessStatusCode)
                 {
-                    SendStatusChanged($"Failed to download cover: {response.StatusCode}");
+                    SendStatusChanged("Failed to download cover: {0}", response.StatusCode);
                     return null;
                 }
 
@@ -114,25 +114,25 @@ namespace AuroraAssetEditorLinux.Classes
                 {
                     // تحميل الصورة باستخدام ImageSharp
                     var image = await Image.LoadAsync<Rgba32>(stream);
-                    SendStatusChanged($"Cover downloaded successfully ({image.Width}x{image.Height})");
+                    SendStatusChanged("Cover downloaded successfully ({0}x{1})", image.Width, image.Height);
                     return image;
                 }
                 catch (Exception ex)
                 {
-                    SendStatusChanged($"Invalid image data received: {ex.Message}");
+                    SendStatusChanged("Invalid image data received: {0}", ex.Message);
                     ErrorLogger.LogError(ex, "InternetArchiveDownloader.DownloadCover");
                     return null;
                 }
             }
             catch (HttpRequestException ex)
             {
-                SendStatusChanged($"Network error downloading cover: {ex.Message}");
+                SendStatusChanged("Network error downloading cover: {0}", ex.Message);
                 ErrorLogger.LogError(ex, "InternetArchiveDownloader.DownloadCover");
                 return null;
             }
             catch (Exception ex)
             {
-                SendStatusChanged($"Error downloading cover: {ex.Message}");
+                SendStatusChanged("Error downloading cover: {0}", ex.Message);
                 ErrorLogger.LogError(ex, "InternetArchiveDownloader.DownloadCover");
                 return null;
             }
@@ -144,7 +144,7 @@ namespace AuroraAssetEditorLinux.Classes
             try
             {
                 string coverUrl = $"{BaseUrl}{asset.MainFolder}/{asset.SubFolder}/boxart.png";
-                SendStatusChanged($"Downloading cover: {coverUrl}");
+                SendStatusChanged("Downloading cover: {0}", coverUrl);
 
                 using var client = new WebClient();
                 byte[] imageData = client.DownloadData(coverUrl);
@@ -157,18 +157,18 @@ namespace AuroraAssetEditorLinux.Classes
 
                 using var ms = new MemoryStream(imageData);
                 var image = Image.Load<Rgba32>(ms);
-                SendStatusChanged($"Cover downloaded successfully ({image.Width}x{image.Height})");
+                SendStatusChanged("Cover downloaded successfully ({0}x{1})", image.Width, image.Height);
                 return image;
             }
             catch (WebException ex)
             {
-                SendStatusChanged($"Network error downloading cover: {ex.Message}");
+                SendStatusChanged("Network error downloading cover: {0}", ex.Message);
                 ErrorLogger.LogError(ex, "InternetArchiveDownloader.DownloadCoverSync");
                 return null;
             }
             catch (Exception ex)
             {
-                SendStatusChanged($"Error downloading cover: {ex.Message}");
+                SendStatusChanged("Error downloading cover: {0}", ex.Message);
                 ErrorLogger.LogError(ex, "InternetArchiveDownloader.DownloadCoverSync");
                 return null;
             }

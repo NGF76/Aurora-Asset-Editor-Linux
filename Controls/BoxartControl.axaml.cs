@@ -58,6 +58,7 @@ namespace AuroraAssetEditorLinux.Controls
             }
 
             LoadDefaultImage();
+            Localization.Apply(this);
         }
 
         private void LoadDefaultImage()
@@ -74,13 +75,13 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerSaveOptions
             {
-                Title = "Save Cover To File",
+                Title = Localization.T("Save Cover To File"),
                 SuggestedFileName = "cover.png",
                 FileTypeChoices = new[]
                 {
-                    new FilePickerFileType("PNG Image") { Patterns = new[] { "*.png" } },
-                    new FilePickerFileType("JPEG Image") { Patterns = new[] { "*.jpg", "*.jpeg" } },
-                    new FilePickerFileType("BMP Image") { Patterns = new[] { "*.bmp" } }
+                    new FilePickerFileType(Localization.T("PNG Image")) { Patterns = new[] { "*.png" } },
+                    new FilePickerFileType(Localization.T("JPEG Image")) { Patterns = new[] { "*.jpg", "*.jpeg" } },
+                    new FilePickerFileType(Localization.T("BMP Image")) { Patterns = new[] { "*.bmp" } }
                 }
             };
 
@@ -94,11 +95,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerSaveOptions
             {
-                Title = "Save Cover Asset",
+                Title = Localization.T("Save Cover Asset"),
                 SuggestedFileName = _main.GetAssetFilename("GC", "cover.asset"),
                 FileTypeChoices = new[]
                 {
-                    new FilePickerFileType("Asset File") { Patterns = new[] { "*.asset" } }
+                    new FilePickerFileType(Localization.T("Asset File")) { Patterns = new[] { "*.asset" } }
                 }
             };
 
@@ -180,7 +181,7 @@ namespace AuroraAssetEditorLinux.Controls
             var img = _assetFile.GetBoxart();
             if (img != null)
             {
-                await MainWindow.SaveToFile(img, "Select where to save the Cover", "cover.png", this);
+                await MainWindow.SaveToFile(img, Localization.T("Select where to save the Cover"), "cover.png", this);
             }
         }
 
@@ -227,11 +228,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerOpenOptions
             {
-                Title = "Select new Cover",
+                Title = Localization.T("Select new Cover"),
                 AllowMultiple = false,
                 FileTypeFilter = new[]
                 {
-                    new FilePickerFileType("Images") 
+                    new FilePickerFileType(Localization.T("Images")) 
                     { 
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.tif", "*.tiff" } 
                     }
@@ -256,8 +257,8 @@ namespace AuroraAssetEditorLinux.Controls
                     {
                         await CustomMessageBox.ShowAsync(
                             parentWindow,
-                            $"Error loading image: {ex.Message}",
-                            "Error",
+                            Localization.F("Error loading image: {0}", ex.Message),
+                            Localization.T("Error"),
                             false
                         );
                     }

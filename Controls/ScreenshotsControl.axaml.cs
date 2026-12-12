@@ -87,6 +87,7 @@ namespace AuroraAssetEditorLinux.Controls
 
             // تحميل الصورة الافتراضية
             LoadDefaultImage();
+            Localization.Apply(this);
         }
 
         private void LoadDefaultImage()
@@ -115,11 +116,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerSaveOptions
             {
-                Title = "Save Screenshots To File",
+                Title = Localization.T("Save Screenshots To File"),
                 SuggestedFileName = _main.GetAssetFilename("SS", "screenshots.asset"),
                 FileTypeChoices = new[]
                 {
-                    new FilePickerFileType("Asset File") { Patterns = new[] { "*.asset" } }
+                    new FilePickerFileType(Localization.T("Asset File")) { Patterns = new[] { "*.asset" } }
                 }
             };
 
@@ -228,7 +229,7 @@ namespace AuroraAssetEditorLinux.Controls
 
             if (index == -1)
             {
-                _ = CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, "There is no space left for new screenshots :(", "No space left", false);
+                _ = CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, Localization.T("There is no space left for new screenshots :("), Localization.T("No space left"), false);
                 return;
             }
 
@@ -296,7 +297,7 @@ namespace AuroraAssetEditorLinux.Controls
             var img = _screenshots[disp.Index];
             if (img != null)
             {
-                await MainWindow.SaveToFile(img, "Select where to save the Screenshot", $"screenshot{disp.Index + 1}.png", this);
+                await MainWindow.SaveToFile(img, Localization.T("Select where to save the Screenshot"), $"screenshot{disp.Index + 1}.png", this);
             }
         }
 
@@ -307,11 +308,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerOpenOptions
             {
-                Title = "Select new screenshot",
+                Title = Localization.T("Select new screenshot"),
                 AllowMultiple = false,
                 FileTypeFilter = new[]
                 {
-                    new FilePickerFileType("Images") 
+                    new FilePickerFileType(Localization.T("Images")) 
                     { 
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.tif", "*.tiff" } 
                     }
@@ -332,7 +333,7 @@ namespace AuroraAssetEditorLinux.Controls
                 }
                 catch (Exception ex)
                 {
-                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, $"Error loading image: {ex.Message}", "Error", false);
+                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, Localization.F("Error loading image: {0}", ex.Message), Localization.T("Error"), false);
                 }
             }
             _main.BusyIndicator.IsVisible = false;
@@ -345,11 +346,11 @@ namespace AuroraAssetEditorLinux.Controls
 
             var options = new FilePickerOpenOptions
             {
-                Title = "Select new screenshot(s)",
+                Title = Localization.T("Select new screenshot(s)"),
                 AllowMultiple = true,
                 FileTypeFilter = new[]
                 {
-                    new FilePickerFileType("Images") 
+                    new FilePickerFileType(Localization.T("Images")) 
                     { 
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.tif", "*.tiff" } 
                     }
@@ -367,7 +368,7 @@ namespace AuroraAssetEditorLinux.Controls
                     {
                         if (!SpaceLeft())
                         {
-                            await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, "No space left for more screenshots.", "No Space", false);
+                            await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, Localization.T("No space left for more screenshots."), Localization.T("No Space"), false);
                             break;
                         }
 
@@ -379,7 +380,7 @@ namespace AuroraAssetEditorLinux.Controls
                 }
                 catch (Exception ex)
                 {
-                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, $"Error loading images: {ex.Message}", "Error", false);
+                    await CustomMessageBox.ShowAsync(this.FindAncestorOfType<Window>()!, Localization.F("Error loading images: {0}", ex.Message), Localization.T("Error"), false);
                 }
             }
             _main.BusyIndicator.IsVisible = false;
@@ -407,7 +408,7 @@ namespace AuroraAssetEditorLinux.Controls
 
             public override string ToString()
             {
-                return $"Screenshot {_index + 1}";
+                return Localization.F("Screenshot {0}", _index + 1);
             }
         }
     }

@@ -114,9 +114,10 @@ namespace AuroraAssetEditorLinux.Controls
 
             LoadSettingsIntoFields();
             SettingsExpander.IsExpanded = !App.FtpOperations.HaveSettings;
+            Localization.Apply(this);
             Status.Text = App.FtpOperations.HaveSettings
-                ? "Press \"Get Available Assets\" to load the console database."
-                : "Enter the console FTP settings, then press Test Connection.";
+                ? Localization.T("Press \"Get Available Assets\" to load the console database.")
+                : Localization.T("Enter the console FTP settings, then press Test Connection.");
         }
 
         protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
@@ -179,7 +180,7 @@ namespace AuroraAssetEditorLinux.Controls
 
             _isBusy = true;
             _main.BusyIndicator.IsVisible = true;
-            Status.Text = $"Running a connection test to {IpBox.Text}...";
+            Status.Text = Localization.F("Running a connection test to {0}...", IpBox.Text);
             try
             {
                 await App.FtpOperations.TestConnection(IpBox.Text ?? string.Empty, UserBox.Text ?? string.Empty,
@@ -196,7 +197,7 @@ namespace AuroraAssetEditorLinux.Controls
         {
             App.FtpOperations.SaveSettings(IpBox.Text ?? string.Empty, UserBox.Text ?? string.Empty,
                 PassBox.Text ?? string.Empty, PortBox.Text ?? "21");
-            Status.Text = "FTP settings saved.";
+            Status.Text = Localization.T("FTP settings saved.");
         }
 
         private void FtpAssetsBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -223,19 +224,19 @@ namespace AuroraAssetEditorLinux.Controls
 
             if (!App.FtpOperations.HaveSettings)
             {
-                Status.Text = "Save your FTP settings before loading the console database.";
+                Status.Text = Localization.T("Save your FTP settings before loading the console database.");
                 return;
             }
 
             _isBusy = true;
             _main.BusyIndicator.IsVisible = true;
-            Status.Text = "Grabbing FTP asset information...";
+            Status.Text = Localization.T("Grabbing FTP asset information...");
             try
             {
                 var path = Path.Combine(Path.GetTempPath(), "AuroraAssetEditor.db");
                 if (!await App.FtpOperations.DownloadContentDb(path))
                 {
-                    Status.Text = "Could not download Content.db from the console.";
+                    Status.Text = Localization.T("Could not download Content.db from the console.");
                     return;
                 }
 
@@ -243,12 +244,12 @@ namespace AuroraAssetEditorLinux.Controls
                 _allAssets.Clear();
                 _allAssets.AddRange(titles);
                 ApplyFilter();
-                Status.Text = $"Loaded {titles.Count} title(s) from the console.";
+                Status.Text = Localization.F("Loaded {0} title(s) from the console.", titles.Count);
             }
             catch (Exception ex)
             {
                 MainWindow.SaveError(ex);
-                Status.Text = "Failed to read Content.db, check error.log for more information...";
+                Status.Text = Localization.T("Failed to read Content.db, check error.log for more information...");
             }
             finally
             {
@@ -285,13 +286,13 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (FtpAssetsBox.SelectedItem is not AuroraDbManager.ContentItem item)
             {
-                Status.Text = "Select a title first.";
+                Status.Text = Localization.T("Select a title first.");
                 return;
             }
 
             if (_isBusy)
             {
-                Status.Text = "Please wait for the current operation to finish.";
+                Status.Text = Localization.T("Please wait for the current operation to finish.");
                 return;
             }
 
@@ -346,7 +347,7 @@ namespace AuroraAssetEditorLinux.Controls
             catch (Exception ex)
             {
                 MainWindow.SaveError(ex);
-                Status.Text = "Failed to transfer the asset, check error.log for more information...";
+                Status.Text = Localization.T("Failed to transfer the asset, check error.log for more information...");
             }
             finally
             {
@@ -359,20 +360,20 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (data == null || data.Length == 0)
             {
-                Status.Text = $"No {what} asset found on the console.";
+                Status.Text = Localization.F("No {0} asset found on the console.", Localization.T(what));
                 return;
             }
 
             var asset = new AuroraAsset.AssetFile(data);
             apply(asset);
-            Status.Text = $"Loaded {what} from the console.";
+            Status.Text = Localization.F("Loaded {0} from the console.", Localization.T(what));
         }
 
         private void ReportUpload(bool success, string what)
         {
             Status.Text = success
-                ? $"Saved {what} to the console."
-                : $"Failed to save {what} to the console, check error.log for more information...";
+                ? Localization.F("Saved {0} to the console.", Localization.T(what))
+                : Localization.F("Failed to save {0} to the console, check error.log for more information...", Localization.T(what));
         }
 
         // ============ تحميل/حفظ كل الأصول ============
@@ -381,7 +382,7 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (FtpAssetsBox.SelectedItem is not AuroraDbManager.ContentItem item)
             {
-                Status.Text = "Select a title first.";
+                Status.Text = Localization.T("Select a title first.");
                 return;
             }
 
@@ -389,14 +390,14 @@ namespace AuroraAssetEditorLinux.Controls
             await RunAssetTaskAsync(AssetTask.GetBackground);
             await RunAssetTaskAsync(AssetTask.GetIconBanner);
             await RunAssetTaskAsync(AssetTask.GetScreenshots);
-            Status.Text = $"Finished grabbing assets for {item.TitleName}.";
+            Status.Text = Localization.F("Finished grabbing assets for {0}.", item.TitleName);
         }
 
         private async Task SaveAllAssetsAsync()
         {
             if (FtpAssetsBox.SelectedItem is not AuroraDbManager.ContentItem item)
             {
-                Status.Text = "Select a title first.";
+                Status.Text = Localization.T("Select a title first.");
                 return;
             }
 
@@ -404,7 +405,7 @@ namespace AuroraAssetEditorLinux.Controls
             await RunAssetTaskAsync(AssetTask.SetBackground);
             await RunAssetTaskAsync(AssetTask.SetIconBanner);
             await RunAssetTaskAsync(AssetTask.SetScreenshots);
-            Status.Text = $"Finished saving assets for {item.TitleName}.";
+            Status.Text = Localization.F("Finished saving assets for {0}.", item.TitleName);
         }
 
         /// <summary>
@@ -417,14 +418,14 @@ namespace AuroraAssetEditorLinux.Controls
             if (!game.IsGameSelected || !IsValidId(game.TitleId) || !IsValidId(game.DbId))
             {
                 await CustomMessageBox.ShowAsync(_main,
-                    "Select a game first. Use Create New Asset, or pick a title in the FTP Assets tab.",
-                    "Save All Assets to FTP", false);
+                    Localization.T("Select a game first. Use Create New Asset, or pick a title in the FTP Assets tab."),
+                    Localization.T("Save All Assets to FTP"), false);
                 return;
             }
 
             if (_isBusy)
             {
-                Status.Text = "Please wait for the current operation to finish.";
+                Status.Text = Localization.T("Please wait for the current operation to finish.");
                 return;
             }
 
@@ -444,13 +445,13 @@ namespace AuroraAssetEditorLinux.Controls
                 };
 
                 Status.Text = results.All(r => r)
-                    ? $"Finished saving all assets for {game.Title} to the console."
-                    : "One or more assets failed to upload, check error.log for more information...";
+                    ? Localization.F("Finished saving all assets for {0} to the console.", game.Title)
+                    : Localization.T("One or more assets failed to upload, check error.log for more information...");
             }
             catch (Exception ex)
             {
                 MainWindow.SaveError(ex);
-                Status.Text = "Failed to upload the assets, check error.log for more information...";
+                Status.Text = Localization.T("Failed to upload the assets, check error.log for more information...");
             }
             finally
             {
@@ -471,7 +472,7 @@ namespace AuroraAssetEditorLinux.Controls
         {
             if (_allAssets.Count == 0)
             {
-                Status.Text = "Load the available assets first.";
+                Status.Text = Localization.T("Load the available assets first.");
                 return;
             }
 
@@ -498,7 +499,7 @@ namespace AuroraAssetEditorLinux.Controls
             {
                 foreach (var title in titles)
                 {
-                    Status.Text = $"Updating assets for {title.TitleName} ({completed + 1}/{titles.Count})...";
+                    Status.Text = Localization.F("Updating assets for {0} ({1}/{2})...", title.TitleName, completed + 1, titles.Count);
                     try
                     {
                         await UpdateTitleAssetsAsync(title, locale, useUnity, replaceExisting, coverArtOnly);
@@ -510,7 +511,7 @@ namespace AuroraAssetEditorLinux.Controls
                     }
                 }
 
-                Status.Text = $"Finished updating assets for {completed} of {titles.Count} title(s).";
+                Status.Text = Localization.F("Finished updating assets for {0} of {1} title(s).", completed, titles.Count);
             }
             finally
             {

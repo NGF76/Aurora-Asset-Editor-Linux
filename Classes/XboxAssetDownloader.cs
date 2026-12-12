@@ -38,7 +38,7 @@ namespace AuroraAssetEditorLinux.Classes
 
         public static EventHandler<StatusArgs>? StatusChanged;
 
-        internal static void SendStatusChanged(string msg)
+        internal static void SendStatusChanged(string format, params object?[] args)
         {
             var handler = StatusChanged;
             if (handler == null)
@@ -46,7 +46,7 @@ namespace AuroraAssetEditorLinux.Classes
 
             try
             {
-                handler.Invoke(null, new StatusArgs(msg));
+                handler.Invoke(null, new StatusArgs(Localization.F(format, args)));
             }
             catch (Exception ex)
             {
@@ -247,7 +247,7 @@ namespace AuroraAssetEditorLinux.Classes
             }
 
             titleInfo.AssetsInfo = assets.ToArray();
-            XboxAssetDownloader.SendStatusChanged($"Found {assets.Count} asset(s) for {titleInfo.Title}");
+            XboxAssetDownloader.SendStatusChanged("Found {0} asset(s) for {1}", assets.Count, titleInfo.Title);
         }
 
         private static XElement? ChildByLocalName(XContainer parent, string name)

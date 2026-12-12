@@ -191,11 +191,11 @@ namespace AuroraAssetEditorLinux.Classes
 
             public override string ToString()
             {
-                var name = _unityResponse.Name ?? "Unknown";
-                var rating = _unityResponse.Rating ?? "N/A";
+                var name = _unityResponse.Name ?? Localization.T("Unknown");
+                var rating = _unityResponse.Rating ?? Localization.T("N/A");
                 return _unityResponse.Official
-                    ? $"Official cover for {name} Rating: {rating}"
-                    : $"Cover for {name} Rating: {rating}";
+                    ? Localization.F("Official cover for {0} Rating: {1}", name, rating)
+                    : Localization.F("Cover for {0} Rating: {1}", name, rating);
             }
         }
     }
