@@ -6,7 +6,7 @@
 
 ## Status
 
-**Published and available — v1.4.0.**
+**Published and available — v1.5.0.**
 
 
 The project is released with native `.deb` and `.pacman` packages. Feedback and contributions are still welcome.
